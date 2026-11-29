@@ -1,0 +1,415 @@
+
+.listas-contenido {
+  max-width: 1300px;
+  margin: auto;
+  padding: 30px 25px 90px;
+  color: #242a33;
+  box-sizing: border-box;
+}
+
+.listas-contenido * {
+  box-sizing: border-box;
+}
+
+.listas-contenido button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.listas-titulo-pagina h1 {
+  font-size: 28px;
+  margin: 0 0 6px;
+}
+
+.listas-titulo-pagina p {
+  font-size: 14px;
+  color: #858c95;
+  margin: 0 0 22px;
+}
+
+/* Dos tarjetas por fila: cada una ocupa la mitad */
+.listas-cuadricula {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.listas-tarjeta {
+  background: white;
+  padding: 24px;
+  border: 1px solid #ececec;
+  border-radius: 18px;
+  min-height: 245px;
+  box-shadow: 0 5px 18px #00000009;
+}
+
+.listas-tarjeta-arriba {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.listas-tarjeta-arriba h2 {
+  margin: 8px 0 5px;
+  font-size: 23px;
+  overflow-wrap: anywhere;
+}
+
+.listas-tarjeta-arriba p {
+  margin: 0;
+  color: #8b909a;
+  font-size: 13px;
+}
+
+.listas-etiqueta {
+  color: #b74c00;
+  background: #fff1e6;
+  border-radius: 100px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+/* Botón compartir y menú de tres puntos */
+.listas-herramientas {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.listas-icono-boton {
+  border: 1px solid #eee;
+  background: white;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.listas-icono-boton:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.listas-tres-puntos {
+  font-size: 23px;
+}
+
+.listas-menu-contenedor {
+  position: relative;
+}
+
+.listas-menu-opciones {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  min-width: 150px;
+  background: white;
+  z-index: 10;
+  border: 1px solid #eee;
+  border-radius: 9px;
+  box-shadow: 0 10px 30px #0002;
+  overflow: hidden;
+}
+
+.listas-menu-opciones button {
+  display: block;
+  width: 100%;
+  background: white;
+  border: 0;
+  padding: 12px;
+  text-align: left;
+}
+
+.listas-menu-opciones button:hover {
+  background: #f7f7f7;
+}
+
+.listas-opcion-eliminar {
+  color: #c92d44;
+}
+
+/* Cuando todavía no hay productos */
+.listas-sin-productos {
+  border-top: 1px solid #eee;
+  margin-top: 22px;
+  min-height: 115px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: #9ca1a9;
+  text-align: center;
+}
+
+.listas-sin-productos span {
+  font-size: 35px;
+  line-height: 1;
+}
+
+.listas-sin-productos p {
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Crear lista abajo a la derecha */
+.listas-crear-fila {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.listas-boton-principal {
+  border: 0;
+  background: #ff6600;
+  color: white;
+  border-radius: 10px;
+  padding: 13px 24px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.listas-boton-principal:hover {
+  background: #e95a00;
+}
+
+/* Productos dentro de cada lista */
+.listas-productos {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.listas-producto {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid #eee;
+  padding-top: 12px;
+}
+
+.listas-producto img {
+  width: 75px;
+  height: 80px;
+  border-radius: 8px;
+  object-fit: contain;
+  background: #f7f7f7;
+}
+
+.listas-producto-informacion {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.listas-producto-informacion h3 {
+  margin: 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.listas-producto-informacion strong {
+  font-size: 15px;
+}
+
+.listas-enlace-detalle {
+  background: none;
+  border: 0;
+  color: #e65b00;
+  padding: 0;
+  font-size: 12px;
+  width: fit-content;
+}
+
+.listas-producto-acciones {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.listas-producto-corazon {
+  color: #e92643;
+  background: none;
+  border: 0;
+  font-size: 25px;
+}
+
+.listas-quitar-producto {
+  background: none;
+  border: 0;
+  font-size: 11px;
+  text-decoration: underline;
+  color: #888;
+}
+
+/* Fondo oscuro al abrir las ventanas */
+.listas-modal-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  background: #161a269e;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+/* Ventana emergente mediana */
+.listas-modal {
+  box-sizing: border-box;
+  position: relative;
+  width: min(440px, 100%);
+  max-height: 85vh;
+  overflow-y: auto;
+  background: white;
+  border-radius: 18px;
+  padding: 34px 30px 28px;
+  box-shadow: 0 20px 50px #0003;
+}
+
+.listas-modal-cerrar {
+  position: absolute;
+  top: 10px;
+  right: 17px;
+  background: transparent;
+  border: 0;
+  font-size: 30px;
+  color: #707782;
+}
+
+.listas-modal-titulo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.listas-modal-titulo h2 {
+  margin: 0;
+  font-size: 23px;
+}
+
+/* Corazón con un signo + */
+.listas-corazon-plus {
+  position: relative;
+  font-size: 42px;
+  color: #e72f46;
+  line-height: 1;
+}
+
+.listas-corazon-plus small {
+  position: absolute;
+  top: -4px;
+  right: -9px;
+  background: #e72f46;
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  font-size: 15px;
+  line-height: 20px;
+  text-align: center;
+}
+
+/* Campo de nombre con línea inferior */
+.listas-modal form label {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+.listas-modal form input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 0;
+  border-bottom: 2px solid #aaa;
+  outline: 0;
+  padding: 11px 1px;
+  margin-bottom: 26px;
+  font-size: 15px;
+}
+
+.listas-modal form input:focus {
+  border-bottom-color: #ff6600;
+}
+
+.listas-modal form .listas-boton-principal {
+  width: 100%;
+}
+
+.listas-error {
+  color: #c9233c;
+  font-size: 13px;
+  margin: -12px 0 15px;
+}
+
+/* Seleccionar una o varias listas */
+.listas-modal-ayuda {
+  font-size: 14px;
+  color: #747b86;
+  line-height: 1.5;
+}
+
+.selector-listas-opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 20px 0 25px;
+  max-height: 300px;
+  overflow: auto;
+}
+
+.selector-lista-opcion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  border: 1px solid #eee;
+  border-radius: 9px;
+  padding: 12px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.selector-lista-opcion small {
+  color: #999;
+}
+
+.selector-lista-opcion input {
+  width: 19px;
+  height: 19px;
+  accent-color: #ff6600;
+}
+
+.selector-listas-modal .listas-boton-principal {
+  width: 100%;
+}
+
+.selector-listas-nota {
+  color: #999;
+  text-align: center;
+  font-size: 12px;
+  margin: 12px 0 0;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 750px) {
+  .listas-cuadricula {
+    grid-template-columns: 1fr;
+  }
+
+  .listas-contenido {
+    padding: 24px 14px 70px;
+  }
+
+  .listas-tarjeta {
+    padding: 17px;
+  }
+}

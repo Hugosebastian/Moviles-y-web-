@@ -1,0 +1,83 @@
+.compras-page {
+  width: 100vw;
+  min-height: 100vh;
+  background-color: #f4f4f4;
+}
+
+.compras-content {
+  padding: 30px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.compras-title {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 20px;
+  color: #333;
+  border-bottom: 2px solid #ff6600;
+  padding-bottom: 10px;
+}
+
+.compra-card {
+  background: #fff;
+  border: 2px solid #ff6600;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.compra-header {
+  border-bottom: 1px solid #eee;
+  padding-bottom: 15px;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.compra-header span {
+  color: #555;
+}
+
+.compra-header strong {
+  color: #000;
+}
+
+.compra-total {
+  font-size: 18px;
+  font-weight: 900;
+  color: #ff6600;
+}
+
+.compra-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.compra-item img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 5px;
+}
+
+.item-info p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.item-info .item-title {
+  font-weight: bold;
+  color: #000;
+}
+
+.item-info .item-qty {
+  color: #777;
+  font-size: 12px;
+}

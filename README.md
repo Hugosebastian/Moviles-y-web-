@@ -1,16 +1,81 @@
-# React + Vite
+﻿# CompraVenta — Tecnologías Web y Móviles
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Proyecto académico de marketplace desarrollado para la asignatura Tecnologías Web y Móviles de la Universidad de Los Lagos.
 
-Currently, two official plugins are available:
+## Tecnologías
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Frontend: React + Vite
+- Backend: ASP.NET Core Web API (.NET 10)
+- Base de datos: PostgreSQL 17
+- Servidor: Raspberry Pi 500 con Debian Linux
+- Autenticación: JWT
+- Pruebas de API: Postman
+- Repositorio: GitHub
 
-## React Compiler
+## Estructura del proyecto
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `frontend/`: interfaz web desarrollada con React.
+- `backend/CompraVenta.Api/`: API REST desarrollada en C#.
+- `Postman/`: colección de pruebas de los endpoints.
+- `Minutas/`: documentación de reuniones y avances.
+- Archivos SQL: scripts y materiales de base de datos.
 
-## Expanding the ESLint configuration
+## Funcionalidades desarrolladas
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Registro e inicio de sesión de usuarios.
+- Autenticación con JWT.
+- Consulta y actualización de perfil.
+- Consulta de categorías.
+- Registro y consulta de empresas.
+- Creación, consulta, edición y eliminación lógica de publicaciones.
+- Panel de administración.
+- Bloqueo y reactivación de cuentas de usuarios.
+- Comunicación entre React y la API de la Raspberry Pi.
+- Persistencia de información en PostgreSQL.
+
+## Ejecutar frontend
+
+Requisitos: Node.js y npm.
+
+Desde la carpeta `frontend/`:
+
+```bash
+npm ci
+npm run dev
+```
+
+Crear un archivo `frontend/.env` con:
+
+```env
+VITE_API_URL=http://IP_DE_LA_RASPBERRY:5000/api
+```
+
+## Ejecutar backend
+
+Requisitos: .NET SDK 10 y PostgreSQL.
+
+Desde `backend/CompraVenta.Api/`:
+
+```bash
+dotnet restore
+dotnet run
+```
+
+Configurar la conexión a PostgreSQL y la clave JWT mediante .NET User Secrets o variables de entorno.
+
+Consultar `backend/CompraVenta.Api/appsettings.Example.json` para identificar los parámetros requeridos.
+
+No publicar contraseñas, claves JWT ni cadenas de conexión reales.
+
+## Estado de verificación
+
+- Compilación de frontend con Vite: exitosa.
+- Compilación de backend con .NET 10: exitosa.
+- Inicio de sesión desde React hacia la API de Raspberry Pi: verificado.
+- Pruebas CRUD completas mediante Postman: pendientes de documentar.
+
+## Universidad
+
+Universidad de Los Lagos.
+
+Asignatura: Tecnologías Web y Móviles.

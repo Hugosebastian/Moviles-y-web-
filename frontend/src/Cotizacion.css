@@ -1,0 +1,119 @@
+.cotizacion-page {
+  width: 100vw;
+  min-height: 100vh;
+  background-color: #f4f4f4;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.cotizacion-box {
+  max-width: 950px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.btn-sol-title {
+  background: #ff6600;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 25px;
+  display: inline-block;
+}
+
+.cotizacion-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 30px;
+}
+
+.cot-card-orange {
+  background: #ff6600;
+  color: #000;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.cot-card-orange h3 {
+  font-size: 16px;
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-weight: 800;
+}
+
+.cot-prod-item {
+  border-bottom: 1px solid rgba(0,0,0,0.2);
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+
+.cot-prod-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.cot-prod-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.cot-qty-btn {
+  background: none;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0 6px;
+}
+
+.btn-seleccionar-dropdown {
+  background: none;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.cot-summary-text {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.cot-actions-row {
+  display: flex;
+  gap: 15px;
+  margin-top: 25px;
+  justify-content: center;
+}
+
+.btn-cot-orange {
+  background: #ff6600;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 25px;
+  font-weight: bold;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn-cot-descargar {
+  background: #ff6600;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 14px;
+  font-weight: 900;
+  font-size: 16px;
+  cursor: pointer;
+  width: 320px;
+  margin: 25px auto 0 auto;
+  display: block;
+  text-align: center;
+}

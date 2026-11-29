@@ -1,0 +1,29 @@
+.empresa-container { width: 100%; min-height: calc(100vh - 80px); background: #f5f6f8; padding: 26px 18px 65px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #242a32; }
+.empresa-container *, .empresa-container *::before, .empresa-container *::after { box-sizing: border-box; }
+.empresa-box { max-width: 900px; margin: 0 auto; background: #fff; border-radius: 20px; padding: 32px; border: 1px solid #eceef1; box-shadow: 0 8px 30px #26354810; }
+.empresa-encabezado { margin-bottom: 25px; }
+.empresa-insignia { display: inline-block; padding: 7px 12px; border-radius: 100px; background: #fff2e9; color: #b64a00; font-size: 12px; font-weight: 800; }
+.empresa-title { margin: 14px 0 7px; font-size: clamp(25px, 4vw, 34px); font-weight: 850; color: #202632; }
+.empresa-encabezado p { color: #667085; line-height: 1.55; margin: 0; max-width: 660px; }
+.empresa-propietario { border: 1px solid #ffdabd; border-left: 4px solid #ff6600; background: #fffaf6; padding: 14px 17px; display: flex; flex-direction: column; gap: 3px; border-radius: 9px; margin-bottom: 25px; }
+.empresa-propietario span { color: #8c552b; font-size: 12px; font-weight: 700; }
+.empresa-propietario strong { font-size: 16px; }
+.empresa-propietario small { color: #8d8076; }
+.empresa-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 19px 23px; }
+.form-group-empresa { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.form-group-empresa label { font-size: 13px; font-weight: 750; color: #303846; }
+.form-group-empresa input, .form-group-empresa select { width: 100%; padding: 12px 13px; border: 1px solid #d8dfe7; border-radius: 10px; background: white; font-size: 14px; color: #222; outline: none; font-family: inherit; }
+.form-group-empresa input:focus, .form-group-empresa select:focus { border-color: #ff6600; box-shadow: 0 0 0 3px #ff660020; }
+.form-group-empresa input[aria-invalid="true"] { border-color: #c92b39; }
+.form-group-empresa small { font-size: 11px; color: #777f8c; }
+.form-group-empresa .empresa-error { color: #bd2836; font-weight: 700; }
+.empresa-ancho { grid-column: 1 / -1; }
+.empresa-aviso-error { margin-top: 19px; padding: 12px 15px; background: #fff0f1; color: #b42331; border-radius: 10px; border: 1px solid #f6c4ca; font-size: 13px; }
+.empresa-acciones { display: flex; justify-content: flex-end; gap: 12px; margin-top: 27px; }
+.btn-crear-empresa, .empresa-cancelar { padding: 13px 23px; border-radius: 11px; font-size: 14px; font-weight: 750; cursor: pointer; font-family: inherit; }
+.btn-crear-empresa { background: #ff6600; color: white; border: 1px solid #ff6600; }
+.btn-crear-empresa:hover:not(:disabled) { background: #e45a00; }
+.btn-crear-empresa:disabled { opacity: .5; cursor: not-allowed; }
+.empresa-cancelar { background: white; color: #49515e; border: 1px solid #dce0e6; }
+.empresa-nota { font-size: 11px; color: #777f8c; margin: 20px 0 0; }
+@media(max-width: 620px) { .empresa-box { padding: 22px 17px; } .empresa-grid { grid-template-columns: 1fr; } .empresa-ancho { grid-column: auto; } .empresa-acciones { flex-direction: column-reverse; } .empresa-acciones button { width: 100%; } }

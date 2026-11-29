@@ -1,0 +1,19 @@
+COMPRA Y VENTA - FRONTEND ACTUALIZADO (23-11-2026)
+
+Se integró el parche de publicación JWT en src/App.jsx sobre la copia que enviaste.
+Se preservan el diseño, el inicio de sesión, el registro y el catálogo.
+
+USO EN WINDOWS
+1. Guarda una copia de tu carpeta original como respaldo.
+2. Extrae este ZIP y abre la carpeta ComprayVenta - copia en VS Code.
+3. En PowerShell, dentro de esa carpeta, ejecuta npm install (solo si no tienes las dependencias).
+4. Inicia con npm run dev. Configuracion actual .env usa la IP 192.168.1.12.
+
+IMPORTANTE: FUNCIONALIDAD PENDIENTE
+La creación de publicaciones aún necesita una empresa real asociada al RUN en PostgreSQL. El frontend todavía administra empresas en el navegador; el backend rechaza empresas que no estén relacionadas en la BD. Sin esa integración, publicar puede fallar.
+Las publicaciones no incluyen imágenes ni todos los atributos del prototipo en la BD.
+La categoría usa una asignación temporal de secciones a las 5 categorías del backend.
+El token JWT se almacena solo en memoria y se pierde al refrescar la página.
+
+No se modificó el backend de la Raspberry.
+Se verificó sintaxis JSX. No se pudo ejecutar compilación Vite en este entorno por binding nativo del paquete Windows.

@@ -22,3 +22,29 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Variables de entorno y credenciales
+.env
+.env.*
+!.env.example
+**/appsettings.Development.json
+**/appsettings.Production.json
+**/secrets.json
+
+# ASP.NET Core / .NET
+**/bin/
+**/obj/
+**/TestResults/
+*.user
+*.pfx
+*.snk
+
+# React / Vite
+**/node_modules/
+**/dist/
+**/dist-ssr/
+
+# Archivos temporales y respaldos
+*.bak
+*.tmp
+*.tar.gz
