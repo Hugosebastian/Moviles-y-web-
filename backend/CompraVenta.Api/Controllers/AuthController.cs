@@ -77,8 +77,12 @@ public class AuthController : ControllerBase
         };
         // Program.cs usa la configuración predeterminada de RoleClaimType (ClaimTypes.Role).
         // Esto permite usar [Authorize(Roles = "Administrador")] en endpoints administrativos.
-        if (esAdmin)
-            claims.Add(new Claim(ClaimTypes.Role, "Administrador"));
+        // Incorporar todos los roles registrados en PostgreSQL al JWT.
+        // Los roles se obtienen desde la base de datos, no desde React.
+        foreach (var rol in roles)
+        {
+            claims.Add(new Claim(ClaimTypes.Role, rol));
+        }
 
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["Jwt:Key"]!));
         var credenciales = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);

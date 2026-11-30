@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using System.Security.Claims;
 using System.IdentityModel.Tokens.Jwt;
 using Microsoft.AspNetCore.Mvc;
@@ -73,7 +73,7 @@ public class PublicacionesController : ControllerBase
 
     // POST /api/publicaciones: registrar un producto o servicio en PostgreSQL.
     // Requiere JWT y verifica que el usuario pertenezca a la empresa.
-    [Authorize]
+    [Authorize(Roles = "Emprendedor")]
     [HttpPost]
     public async Task<IActionResult> Crear([FromBody] CrearPublicacionDto datos)
             {
@@ -186,7 +186,7 @@ public class PublicacionesController : ControllerBase
 
     // PATCH /api/publicaciones/{id}: actualizar los datos de una publicación.
     // Solo se permite modificar publicaciones propias.
-    [Authorize]
+    [Authorize(Roles = "Emprendedor")]
     [HttpPatch("{id:int}")]
     public async Task<IActionResult> Editar(int id, [FromBody] EditarPublicacionDto datos)
     {
@@ -297,7 +297,7 @@ public class PublicacionesController : ControllerBase
 
     // DELETE /api/publicaciones/{id}: ocultar una publicación propia del catálogo.
     // Realiza una eliminación lógica para conservar el historial.
-    [Authorize]
+    [Authorize(Roles = "Emprendedor")]
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Eliminar(int id)
     {

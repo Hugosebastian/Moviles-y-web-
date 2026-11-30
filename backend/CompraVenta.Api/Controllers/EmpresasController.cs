@@ -198,6 +198,14 @@ public async Task<IActionResult> ListarMisEmpresas()
             RETURNING run_usuario
             """, P("run", run), P("rut", rut));
 
+        // Asignar el rol Emprendedor al usuario que registra la empresa.
+        // Se ejecuta dentro de la misma transacción.
+        await Scalar("""
+            INSERT INTO usuario_rol (run_usuario, id_rol)
+            VALUES (@run, 3)
+            ON CONFLICT (run_usuario, id_rol) DO NOTHING
+            RETURNING run_usuario
+            """, P("run", run));
         await tx.CommitAsync();
         return StatusCode(201, new
         {

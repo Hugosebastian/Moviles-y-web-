@@ -123,8 +123,21 @@ public class UsuariosController : ControllerBase
         };
 
         // Guardar en PostgreSQL
-        _context.Usuarios.Add(usuario);
-        await _context.SaveChangesAsync();
+        // Crear el usuario y asignar el rol Cliente
+        // dentro de una misma transacción.
+        await using (var tx = await _context.Database.BeginTransactionAsync())
+        {
+            _context.Usuarios.Add(usuario);
+            await _context.SaveChangesAsync();
+
+            await _context.Database.ExecuteSqlInterpolatedAsync($"""
+                INSERT INTO usuario_rol (run_usuario, id_rol)
+                VALUES ({usuario.Run}, 2)
+                ON CONFLICT (run_usuario, id_rol) DO NOTHING
+                """);
+
+            await tx.CommitAsync();
+        }
 
         return StatusCode(201, new
         {
