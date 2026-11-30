@@ -253,44 +253,108 @@ public sealed class AdminController : ControllerBase
         await tx.CommitAsync();
         return Ok(new { success = true, message = "Publicación actualizada correctamente.", data = new { id }, errors = (string[]?)null });
     }
-
-    // DELETE /api/admin/publicaciones/{id}: ocultar una publicación
-    // mediante eliminación lógica, conservando su historial.
+    // DELETE /api/admin/publicaciones/{id}: eliminar físicamente una
+    // publicación sin compras, historial ni relaciones protegidas.
     [HttpDelete("publicaciones/{id:int}")]
     public async Task<IActionResult> EliminarPublicacion(int id)
     {
         if (id <= 0)
-            return BadRequest(new { success = false, message = "ID inválido.", data = (object?)null, errors = (string[]?)null });
+            return BadRequest(new {
+                success = false,
+                message = "ID inválido."
+            });
 
         var cadena = _config.GetConnectionString("Default")
-            ?? throw new InvalidOperationException("Falta ConnectionStrings:Default.");
+            ?? throw new InvalidOperationException(
+                "Falta ConnectionStrings:Default.");
+
         await using var conexion = new NpgsqlConnection(cadena);
         await conexion.OpenAsync();
+
         if (!await EsAdministradorActual(conexion))
-            return StatusCode(403, new { success = false, message = "No tienes permiso de administrador.", data = (object?)null, errors = (string[]?)null });
+            return StatusCode(403, new {
+                success = false,
+                message = "No tienes permiso de administrador."
+            });
 
         await using var tx = await conexion.BeginTransactionAsync();
-        bool existe;
-        await using (var cmd = new NpgsqlCommand("SELECT EXISTS (SELECT 1 FROM publicacion WHERE id_publicacion=@id)", conexion, tx))
-        {
-            cmd.Parameters.AddWithValue("id", id);
-            existe = await cmd.ExecuteScalarAsync() is true;
-        }
-        if (!existe)
-            return NotFound(new { success = false, message = "Publicación no encontrada.", data = (object?)null, errors = (string[]?)null });
 
-        // Eliminación lógica: no se eliminan compras ni historial.
-        await using (var cmd = new NpgsqlCommand("""
-            INSERT INTO estado_publicacion (id_publicacion, visible, fecha_ultima_actividad)
-            VALUES (@id, FALSE, CURRENT_DATE)
-            ON CONFLICT (id_publicacion)
-            DO UPDATE SET visible = FALSE, fecha_ultima_actividad = CURRENT_DATE
+        // Bloquear el registro mientras se comprueban sus relaciones.
+        await using (var comprobar = new NpgsqlCommand("""
+            SELECT id_publicacion
+            FROM publicacion
+            WHERE id_publicacion = @id
+            FOR UPDATE
             """, conexion, tx))
         {
-            cmd.Parameters.AddWithValue("id", id);
-            await cmd.ExecuteNonQueryAsync();
+            comprobar.Parameters.AddWithValue("id", id);
+
+            if (await comprobar.ExecuteScalarAsync() is null)
+                return NotFound(new {
+                    success = false,
+                    message = "Publicación no encontrada."
+                });
         }
-        await tx.CommitAsync();
-        return Ok(new { success = true, message = "Publicación retirada del catálogo.", data = new { id }, errors = (string[]?)null });
+
+        // Tablas con información que no debemos borrar accidentalmente.
+        string[] tablasProtegidas =
+        {
+            "consulta",
+            "cotizacion_refiere_publicacion",
+            "detallecompra",
+            "hacer",
+            "reparacion_usa_publicacion",
+            "resena",
+            "publicacion_oferta",
+            "usuario_busca_publicacion"
+        };
+
+        foreach (var tabla in tablasProtegidas)
+        {
+            await using var comprobar = new NpgsqlCommand(
+                $"SELECT EXISTS (SELECT 1 FROM {tabla} WHERE id_publicacion = @id)",
+                conexion, tx);
+
+            comprobar.Parameters.AddWithValue("id", id);
+
+            if (await comprobar.ExecuteScalarAsync() is true)
+                return Conflict(new {
+                    success = false,
+                    message = $"No se puede eliminar físicamente: existen registros asociados en {tabla}."
+                });
+        }
+
+        try
+        {
+            // DELETE físico: PostgreSQL elimina los registros técnicos
+            // dependientes configurados con ON DELETE CASCADE.
+            await using var eliminar = new NpgsqlCommand("""
+                DELETE FROM publicacion
+                WHERE id_publicacion = @id
+                """, conexion, tx);
+
+            eliminar.Parameters.AddWithValue("id", id);
+
+            var filasEliminadas = await eliminar.ExecuteNonQueryAsync();
+
+            await tx.CommitAsync();
+
+            return Ok(new {
+                success = true,
+                message = "Publicación eliminada físicamente.",
+                data = new { id, filasEliminadas },
+                errors = (string[]?)null
+            });
+        }
+        catch (PostgresException ex)
+            when (ex.SqlState == PostgresErrorCodes.ForeignKeyViolation)
+        {
+            await tx.RollbackAsync();
+
+            return Conflict(new {
+                success = false,
+                message = "No se puede eliminar porque existen relaciones protegidas en PostgreSQL."
+            });
+        }
     }
 }
