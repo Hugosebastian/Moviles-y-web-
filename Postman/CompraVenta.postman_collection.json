@@ -1,0 +1,568 @@
+{
+  "info": {
+    "name": "CompraVenta API",
+    "description": "Pruebas de autenticación y cuatro CRUD de la API CompraVenta.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 - Login JWT",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n  \"run\": \"55555555-5\",\r\n  \"contrasena\": \"{{testPassword}}\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const respuesta = pm.response.json();",
+              "",
+              "if (pm.response.code === 200 && respuesta.success) {",
+              "    const token = respuesta.data?.token;",
+              "",
+              "    if (token) {",
+              "        pm.collectionVariables.set(\"token\", token);",
+              "        console.log(\"Token JWT guardado correctamente\");",
+              "    }",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - Consultar mi perfil",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/perfil",
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "03 - Actualizar mi perfil",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/perfil",
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n  \"nombreCompleto\": \"Bryan Fuchlocher Alosilla\",\r\n  \"correo\": \"abc@correo.com\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "04 - Registrar usuario",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/usuarios",
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"run\": \"22222222-2\",\r\n  \"nombreCompleto\": \"Usuario Prueba Eliminacion\",\r\n  \"correo\": \"eliminacion.postman@example.com\",\r\n  \"clave\": \"{{testPassword}}\",\r\n  \"fechaNacimiento\": \"2000-05-15\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "05 - Consultar mis empresas",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/empresas",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "06 - Registrar empresa",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/empresas",
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n  \"rut\": \"76543210-3\",\r\n  \"nombre\": \"Empresa Prueba Postman\",\r\n  \"correo\": \"empresa.postman@example.com\",\r\n  \"giro\": \"Venta de artículos tecnológicos\",\r\n  \"web\": \"https://example.com\",\r\n  \"calle\": \"Los Alerces\",\r\n  \"numero\": 123,\r\n  \"codigoPostal\": 5290000,\r\n  \"sector\": \"Centro\",\r\n  \"comunaId\": 9001\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "07A - Consultar categorías",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/categorias"
+      }
+    },
+    {
+      "name": "07 - Crear publicación",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/publicaciones",
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n  \"rutEmpresa\": \"76543210-3\",\r\n  \"titulo\": \"Notebook de prueba Postman4\",\r\n  \"descripcion\": \"Producto creado para comprobar el CRUD de publicaciones.\",\r\n  \"precio\": 350000,\r\n  \"tipo\": \"Producto\",\r\n  \"categoriaId\": 1,\r\n  \"stock\": 10,\r\n  \"peso\": 2\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "const respuesta = pm.response.json();",
+              "",
+              "if (pm.response.code === 201 && respuesta.success && respuesta.data?.id) {",
+              "    pm.collectionVariables.set(\"publicacionId\", respuesta.data.id);",
+              "    console.log(\"ID de publicación guardado:\", respuesta.data.id);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 - Consultar publicación",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/publicaciones/8"
+      }
+    },
+    {
+      "name": "09 - Actualizar publicación",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/publicaciones/8",
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n  \"titulo\": \"Notebook actualizado desde Postman\",\r\n  \"descripcion\": \"Producto actualizado durante las pruebas CRUD.\",\r\n  \"precio\": 310,\r\n  \"stock\": 7,\r\n  \"categoriaId\": 1\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "10 - Eliminar publicación-",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/publicaciones/8",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "11 - Resumen administrador",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/admin/resumen",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "12 - Administrador - Consultar usuarios",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/usuarios",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "14 - Cliente - Eliminar mi cuenta",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/perfil",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "15 - Admin - Crear usuario",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/admin/usuarios",
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n  \"run\": \"33333333-3\",\r\n  \"nombreCompleto\": \"Usuario CRUD Administrador\",\r\n  \"correo\": \"crud.admin@example.com\",\r\n  \"clave\": \"{{testPassword}}\",\r\n  \"fechaNacimiento\": \"2000-05-15\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "16 - Admin - Consultar usuario",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/admin/usuarios/33333333-3",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "17 - Admin - Actualizar usuario",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": "{{baseUrl}}/admin/usuarios/33333333-3"
+      }
+    },
+    {
+      "name": "18 - Admin - Eliminar usuario",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/admin/usuarios/33333333-3",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "19 - Admin - Crear publicación",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/admin/publicaciones",
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n  \"runUsuario\": \"55555555-5\",\r\n  \"rutEmpresa\": \"76543210-3\",\r\n  \"titulo\": \"Notebook CRUD Administrador\",\r\n  \"descripcion\": \"Publicación de prueba creada por el administrador.\",\r\n  \"precio\": 450000,\r\n  \"tipo\": \"Producto\",\r\n  \"categoriaId\": 1,\r\n  \"stock\": 8,\r\n  \"peso\": 2\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "20 - Admin - Consultar publicación",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/admin/publicaciones/ID",
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "21 - Admin - Actualizar publicación",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/admin/publicaciones/9",
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n  \"titulo\": \"Notebook actualizado por administradoasdasdar\",\r\n  \"categoria\": \"Tecnología\",\r\n  \"precioNum\": 400000,\r\n  \"stock\": 5\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "22 - Admin - Eliminar publicación",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/admin/publicaciones/9",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://10.178.191.235:5000/api",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "publicacionId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "testPassword",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
