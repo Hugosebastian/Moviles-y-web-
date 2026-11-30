@@ -1,0 +1,9 @@
+$kind: http-request
+name: 10 - Eliminar publicación.
+url: "{{baseUrl}}/publicaciones/8"
+method: DELETE
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+order: 11000

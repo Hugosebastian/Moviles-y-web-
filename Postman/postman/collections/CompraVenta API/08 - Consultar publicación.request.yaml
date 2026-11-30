@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/publicaciones/8"
+method: GET
+order: 9000

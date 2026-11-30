@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/admin/usuarios/33333333-3"
+method: PUT
+order: 17000

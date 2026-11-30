@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/categorias"
+method: GET
+order: 6735

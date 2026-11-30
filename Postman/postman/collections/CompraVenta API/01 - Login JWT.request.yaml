@@ -1,0 +1,38 @@
+﻿$kind: http-request
+url: "{{baseUrl}}/auth/login"
+method: POST
+body:
+  type: json
+  content: "\r
+
+    {\r
+
+    \  \"run\": \"55555555-5\",\r
+
+    \  \"contrasena\": \"ClavePrueba2026!\"\r
+
+    }\r\n"
+scripts:
+  - type: afterResponse
+    code: "const respuesta = pm.response.json();\r
+
+      \r
+
+      if (pm.response.code === 200 && respuesta.success) {\r
+
+      \    const token = respuesta.data?.token;\r
+
+      \r
+
+      \    if (token) {\r
+
+      \        pm.collectionVariables.set(\"token\", token);\r
+
+      \        console.log(\"Token JWT guardado correctamente\");\r
+
+      \    }\r
+
+      }"
+    language: text/javascript
+order: 1000
+

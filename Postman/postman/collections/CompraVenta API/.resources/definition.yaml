@@ -1,0 +1,6 @@
+$kind: collection
+description: Pruebas de la API REST de CompraVenta desarrollada con ASP.NET Core y PostgreSQL.
+variables:
+  baseUrl: http://10.178.191.235:5000/api
+  token: ""
+  publicacionId: ""

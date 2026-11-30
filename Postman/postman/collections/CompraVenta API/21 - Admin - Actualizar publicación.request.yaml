@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/admin/publicaciones/9"
+method: PATCH
+body:
+  type: json
+  content: "\r
+
+    {\r
+
+    \  \"titulo\": \"Notebook actualizado por administradoasdasdar\",\r
+
+    \  \"categoria\": \"Tecnología\",\r
+
+    \  \"precioNum\": 400000,\r
+
+    \  \"stock\": 5\r
+
+    }\r\n"
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+order: 21000

@@ -48,3 +48,5 @@ dist-ssr
 *.bak
 *.tmp
 *.tar.gz
+
+Postman/postman/globals/

@@ -1,0 +1,26 @@
+﻿$kind: http-request
+url: "{{baseUrl}}/admin/usuarios"
+method: POST
+body:
+  type: json
+  content: "\r
+
+    {\r
+
+    \  \"run\": \"33333333-3\",\r
+
+    \  \"nombreCompleto\": \"Usuario CRUD Administrador\",\r
+
+    \  \"correo\": \"crud.admin@example.com\",\r
+
+    \  \"clave\": \"ClavePrueba2026!\",\r
+
+    \  \"fechaNacimiento\": \"2000-05-15\"\r
+
+    }\r\n"
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+order: 15000
+

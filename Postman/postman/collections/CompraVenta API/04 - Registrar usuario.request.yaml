@@ -1,0 +1,20 @@
+﻿$kind: http-request
+url: "{{baseUrl}}/usuarios"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"run\": \"22222222-2\",\r
+
+    \  \"nombreCompleto\": \"Usuario Prueba Eliminacion\",\r
+
+    \  \"correo\": \"eliminacion.postman@example.com\",\r
+
+    \  \"clave\": \"ClavePrueba2026!\",\r
+
+    \  \"fechaNacimiento\": \"2000-05-15\"\r
+
+    }"
+order: 4000
+

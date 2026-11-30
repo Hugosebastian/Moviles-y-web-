@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/perfil"
+method: PUT
+body:
+  type: json
+  content: "\r
+
+    {\r
+
+    \  \"nombreCompleto\": \"Bryan Fuchlocher Alosilla\",\r
+
+    \  \"correo\": \"abc@correo.com\"\r
+
+    }\r\n"
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+order: 3000

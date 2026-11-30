@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/empresas"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+order: 5000

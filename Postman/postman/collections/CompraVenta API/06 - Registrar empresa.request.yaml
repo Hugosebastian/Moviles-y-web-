@@ -1,0 +1,35 @@
+$kind: http-request
+url: "{{baseUrl}}/empresas"
+method: POST
+body:
+  type: json
+  content: "\r
+
+    {\r
+
+    \  \"rut\": \"76543210-3\",\r
+
+    \  \"nombre\": \"Empresa Prueba Postman\",\r
+
+    \  \"correo\": \"empresa.postman@example.com\",\r
+
+    \  \"giro\": \"Venta de artículos tecnológicos\",\r
+
+    \  \"web\": \"https://example.com\",\r
+
+    \  \"calle\": \"Los Alerces\",\r
+
+    \  \"numero\": 123,\r
+
+    \  \"codigoPostal\": 5290000,\r
+
+    \  \"sector\": \"Centro\",\r
+
+    \  \"comunaId\": 9001\r
+
+    }\r\n"
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+order: 6000

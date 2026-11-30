@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/publicaciones/8"
+method: PATCH
+body:
+  type: json
+  content: "\r
+
+    {\r
+
+    \  \"titulo\": \"Notebook actualizado desde Postman\",\r
+
+    \  \"descripcion\": \"Producto actualizado durante las pruebas CRUD.\",\r
+
+    \  \"precio\": 310,\r
+
+    \  \"stock\": 7,\r
+
+    \  \"categoriaId\": 1\r
+
+    }\r\n"
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+order: 10000

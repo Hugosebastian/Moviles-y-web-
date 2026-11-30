@@ -1,0 +1,33 @@
+$kind: http-request
+url: "{{baseUrl}}/admin/publicaciones"
+method: POST
+body:
+  type: json
+  content: "\r
+
+    {\r
+
+    \  \"runUsuario\": \"55555555-5\",\r
+
+    \  \"rutEmpresa\": \"76543210-3\",\r
+
+    \  \"titulo\": \"Notebook CRUD Administrador\",\r
+
+    \  \"descripcion\": \"Publicación de prueba creada por el administrador.\",\r
+
+    \  \"precio\": 450000,\r
+
+    \  \"tipo\": \"Producto\",\r
+
+    \  \"categoriaId\": 1,\r
+
+    \  \"stock\": 8,\r
+
+    \  \"peso\": 2\r
+
+    }\r\n"
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+order: 19000

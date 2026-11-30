@@ -1,0 +1,47 @@
+$kind: http-request
+url: "{{baseUrl}}/publicaciones"
+method: POST
+body:
+  type: json
+  content: "\r
+
+    {\r
+
+    \  \"rutEmpresa\": \"76543210-3\",\r
+
+    \  \"titulo\": \"Notebook de prueba Postman4\",\r
+
+    \  \"descripcion\": \"Producto creado para comprobar el CRUD de publicaciones.\",\r
+
+    \  \"precio\": 350000,\r
+
+    \  \"tipo\": \"Producto\",\r
+
+    \  \"categoriaId\": 1,\r
+
+    \  \"stock\": 10,\r
+
+    \  \"peso\": 2\r
+
+    }\r\n"
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: "\r
+
+      const respuesta = pm.response.json();\r
+
+      \r
+
+      if (pm.response.code === 201 && respuesta.success && respuesta.data?.id) {\r
+
+      \    pm.collectionVariables.set(\"publicacionId\", respuesta.data.id);\r
+
+      \    console.log(\"ID de publicación guardado:\", respuesta.data.id);\r
+
+      }\r\n"
+    language: text/javascript
+order: 7000
