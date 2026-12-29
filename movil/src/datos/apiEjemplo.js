@@ -1,6 +1,7 @@
 // API de ejemplo: tiene las mismas funciones que la API real (ver api.js), pero guarda todo en
 // el teléfono con AsyncStorage. El "token" es solo el RUN de la persona.
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as Crypto from 'expo-crypto';
 import { calcularTotales, REGIONES } from './calculos';
 import { CRECIMIENTO_EJEMPLO, datosIniciales } from './ejemplos';
 import { ESTADOS } from './estados';
@@ -55,7 +56,33 @@ function verConversacion(d, run, id) {
   return { id, publicacion, otro: nombreDe(d, otroRun), mensajes: guardada?.mensajes ?? [] };
 }
 
+// La contraseña nunca se guarda: solo una huella SHA-256 con un texto al azar distinto por cuenta.
+// Alcanza para el modo de ejemplo. En la API real la contraseña la protege el servidor.
+const huella = (sal, contrasena) =>
+  Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, `${sal}:${contrasena}`);
+
+const guardarCuenta = cambio((d, { run, nombreCompleto, correo, fechaNacimiento }, clave) => {
+  if (d.usuarios.some(u => u.run === run || u.correo.toLowerCase() === correo.toLowerCase())) {
+    fallar('El RUN o correo ya está registrado.');
+  }
+  d.usuarios.push({ run, nombreCompleto, correo, fechaNacimiento, tipoPerfil: ['Cliente'], estadoCuenta: 'Activa' });
+  d.claves = { ...d.claves, [run]: clave };
+});
+
 export const apiEjemplo = {
+  registrar: async ({ clave, ...datos }) => {
+    const sal = Crypto.randomUUID();
+    return guardarCuenta(datos, { sal, huella: await huella(sal, clave) });
+  },
+  iniciarSesion: async (run, contrasena) => {
+    const d = await leer();
+    const clave = d.claves?.[run];
+    if (!clave || await huella(clave.sal, contrasena) !== clave.huella) fallar('RUN o contraseña incorrectos.');
+    const usuario = copia(d.usuarios.find(u => u.run === run));
+    if (usuario.estadoCuenta !== 'Activa') fallar('Esta cuenta está bloqueada.');
+    return { token: run, usuario };
+  },
+
   publicaciones: consulta(d => d.publicaciones),
   categorias: consulta(d => d.categorias),
 
@@ -70,6 +97,8 @@ export const apiEjemplo = {
   crearEmpresa: cambio((d, run, { rut, nombre }) => {
     if (d.empresas.some(e => e.rut === rut)) fallar('Ya existe una empresa con ese RUT.');
     d.empresas.push({ rut, nombre, propietarioRun: run });
+    const { tipoPerfil } = d.usuarios.find(u => u.run === run);
+    if (!tipoPerfil.includes('Emprendedor')) tipoPerfil.push('Emprendedor');
   }),
 
   crearPublicacion: cambio((d, run, datos) => {

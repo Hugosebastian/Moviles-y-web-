@@ -36,7 +36,6 @@ export default function Registro() {
     if (enviando) return;
     if (!revisar(validar(datos))) return setFallo('Revisa los campos marcados.');
     setFallo('');
-    if (MODO_EJEMPLO) return setFallo('Conecta la app a la API para crear cuentas.');
     setEnviando(true);
     try {
       await api.registrar({
@@ -69,6 +68,9 @@ export default function Registro() {
       <Campo etiqueta="Contraseña" placeholder="Introduce tu contraseña" secreto autoCapitalize="none" autoComplete="new-password" {...campo('clave')} />
       <Campo etiqueta="Confirmar contraseña" placeholder="Repite tu contraseña" secreto autoCapitalize="none" autoComplete="new-password" {...campo('repetir')} />
       <Text style={estilos.texto}>Tu cuenta se crea con perfil de Cliente.</Text>
+      {MODO_EJEMPLO && (
+        <Text style={estilos.texto}>Modo de ejemplo: la cuenta queda solo en este teléfono. No uses una contraseña real.</Text>
+      )}
       <Aviso texto={fallo} />
       <AppButton label="Registrar datos" onPress={registrar} loading={enviando} style={{ alignSelf: 'center', minWidth: 216 }} />
       <Pressable onPress={() => router.dismissTo('/')} accessibilityRole="link" hitSlop={10} style={{ alignSelf: 'center' }}>

@@ -22,16 +22,15 @@ export default function IniciarSesion() {
         <Text style={estilos.texto}>Iniciar sesión con cuenta</Text>
       </View>
       {registrado ? <Aviso tipo="exito" texto="Tu cuenta fue creada. Ya puedes iniciar sesión." /> : null}
-      {MODO_EJEMPLO ? (
+      <LoginForm onSubmit={entrar} />
+      {MODO_EJEMPLO && (
         <>
           <Text style={[estilos.texto, { textAlign: 'center' }]}>
-            La app todavía no está conectada a la API. Puedes recorrerla con datos de ejemplo.
+            Modo de ejemplo: crea una cuenta en este teléfono o entra con una ya preparada.
           </Text>
           <AppButton label="Entrar con datos de ejemplo" onPress={() => entrarEjemplo(RUN_CLIENTE)} />
           <AppButton label="Entrar como administrador" color={COLORES.blanco} style={{ borderWidth: 2 }} onPress={() => entrarEjemplo(RUN_ADMIN)} />
         </>
-      ) : (
-        <LoginForm onSubmit={entrar} />
       )}
       <Pressable onPress={() => router.push('/registro')} accessibilityRole="link" hitSlop={10} style={{ alignSelf: 'center' }}>
         <Text style={estilos.texto}>¿No tienes cuenta? <Text style={{ fontFamily: FUENTES.seminegrita }}>Regístrate</Text></Text>

@@ -14,9 +14,11 @@ npx expo start
 
 Escanea el código QR con Expo Go (Android) o con la cámara (iPhone). El computador y el celular deben estar en la misma red wifi.
 
-Sin configuración, la app abre en **modo de ejemplo**: puedes recorrerla completa sin la Raspberry Pi. Hay dos entradas, "Entrar con datos de ejemplo" (cliente y vendedor) y "Entrar como administrador".
+Sin configuración, la app abre en **modo de ejemplo**: puedes recorrerla completa sin la Raspberry Pi. Puedes registrar una cuenta e iniciar sesión con ella, o usar las dos ya preparadas: "Entrar con datos de ejemplo" (cliente y vendedor) y "Entrar como administrador".
 
-En este modo los datos son inventados y los cambios se guardan solo en ese teléfono. Las compras no cobran dinero. "Restablecer datos de ejemplo", en Mi perfil, borra los cambios.
+En este modo los datos son inventados y los cambios se guardan solo en ese teléfono. Las compras no cobran dinero. "Restablecer datos de ejemplo", en Mi perfil, borra los cambios y las cuentas creadas. No uses una contraseña real: la app guarda solo una huella (SHA-256 con sal), pero este modo es para pruebas.
+
+Si aparece "No se pudo conectar con el servidor", existe un archivo `.env` con la dirección de la API. Para volver al modo de ejemplo, bórralo y ejecuta `npx expo start --clear`.
 
 ## Conectarla a la API
 
