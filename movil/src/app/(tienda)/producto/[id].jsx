@@ -62,11 +62,11 @@ export default function Detalle() {
       {HAY_COMPRAS && !propia && (
         <View style={{ flexDirection: 'row', gap: 10 }}>
           <AppButton
-            label="Preguntar" color={COLORES.blanco} style={estilos.secundario}
+            compacto label="Preguntar" color={COLORES.blanco} style={estilos.secundario}
             onPress={() => router.push({ pathname: '/chat/[id]', params: { id: `${item.id}_${sesion.usuario.run}` } })}
           />
           <AppButton
-            label="Cotizar" color={COLORES.blanco} style={estilos.secundario}
+            compacto label="Cotizar" color={COLORES.blanco} style={estilos.secundario}
             onPress={() => router.push({ pathname: '/cotizacion', params: { id: String(item.id) } })}
           />
         </View>

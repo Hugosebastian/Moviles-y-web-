@@ -80,14 +80,14 @@ export default function MisCompras() {
             <View style={estilos.botones}>
               {recibido ? (
                 <>
-                  <AppButton label="Ver compra" color={COLORES.verde} style={estilos.boton} onPress={verCompra} />
-                  <AppButton label="Calificar" color={COLORES.blanco} style={estilos.boton} onPress={() => setCalificando(calificando === clave ? null : clave)} />
-                  <AppButton label="Volver a comprar" style={estilos.boton} onPress={() => volverAComprar(linea)} />
+                  <AppButton compacto label="Ver compra" color={COLORES.verde} style={estilos.boton} onPress={verCompra} />
+                  <AppButton compacto label="Calificar" color={COLORES.blanco} style={estilos.boton} onPress={() => setCalificando(calificando === clave ? null : clave)} />
+                  <AppButton compacto label="Volver a comprar" style={estilos.boton} onPress={() => volverAComprar(linea)} />
                 </>
               ) : (
                 <>
-                  <AppButton label="Ver producto" color={COLORES.verde} style={estilos.boton} onPress={() => router.push({ pathname: '/producto/[id]', params: { id: String(linea.idPublicacion) } })} />
-                  <AppButton label="Seguimiento" color={COLORES.blanco} style={estilos.boton} onPress={verCompra} />
+                  <AppButton compacto label="Ver producto" color={COLORES.verde} style={estilos.boton} onPress={() => router.push({ pathname: '/producto/[id]', params: { id: String(linea.idPublicacion) } })} />
+                  <AppButton compacto label="Seguimiento" color={COLORES.blanco} style={estilos.boton} onPress={verCompra} />
                 </>
               )}
             </View>
@@ -102,6 +102,6 @@ const estilos = StyleSheet.create({
   tarjeta: { borderWidth: 2, borderRadius: 10, padding: 10, gap: 10 },
   texto: { fontFamily: FUENTES.normal, fontSize: 13 },
   botones: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  boton: { flexGrow: 1, flexBasis: '45%', borderWidth: 1, borderColor: COLORES.naranja, borderRadius: 12 },
+  boton: { flexGrow: 1, borderWidth: 1, borderColor: COLORES.naranja, borderRadius: 12 },
   estrellas: { flexDirection: 'row', justifyContent: 'center', gap: 12 },
 });
