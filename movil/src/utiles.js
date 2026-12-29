@@ -31,6 +31,9 @@ export function runValido(run) {
   return partes[2] === esperado;
 }
 
+// Deja solo números, hasta el máximo de cifras indicado.
+export const soloDigitos = (texto, max) => texto.replace(/\D/g, '').slice(0, max);
+
 export const correoValido = valor => /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(valor);
 
 // Agrega las barras de DD/MM/AAAA mientras la persona teclea.

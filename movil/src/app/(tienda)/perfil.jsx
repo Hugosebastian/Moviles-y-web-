@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 import { Text } from 'react-native-paper';
+import { router } from 'expo-router';
 import Marco from '../../components/templates/Marco';
 import Aviso from '../../components/atoms/Aviso';
 import AppButton from '../../components/atoms/Button';
@@ -14,7 +15,7 @@ import { COLORES, FUENTES } from '../../tema';
 import { correoValido, fechaVisible } from '../../utiles';
 
 export default function Perfil() {
-  const { sesion, salir } = useSesion();
+  const { sesion, salir, esVendedor } = useSesion();
   const token = sesion?.token;
   const [perfil, setPerfil] = useState(null);
   const [nombre, setNombre] = useState('');
@@ -84,6 +85,12 @@ export default function Perfil() {
           <AppButton label="Reintentar" onPress={cargar} style={estilos.boton} />
         </>
       ) : <Text style={estilos.nombre}>Cargando...</Text>}
+      {esVendedor && (
+        <AppButton
+          label="Mis publicaciones" color={COLORES.blanco} style={[estilos.boton, { borderWidth: 2 }]}
+          onPress={() => router.navigate('/publicaciones')}
+        />
+      )}
       <AppButton label="Cerrar sesión" onPress={salir} color={COLORES.blanco} style={[estilos.boton, { borderWidth: 2 }]} />
     </Marco>
   );

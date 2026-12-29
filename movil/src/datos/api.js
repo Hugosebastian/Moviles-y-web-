@@ -4,6 +4,10 @@ const URL_API = (process.env.EXPO_PUBLIC_API_URL ?? '').trim().replace(/\/+$/, '
 
 export const MODO_EJEMPLO = !URL_API;
 
+// La API exige una comuna y aún no entrega la lista. El sitio web usa la misma
+// comuna ficticia de la base de datos de prueba.
+export const COMUNA_PRUEBA = 9001;
+
 export class ErrorApi extends Error {
   constructor(mensaje, estado) {
     super(mensaje);
@@ -40,7 +44,10 @@ async function solicitar(ruta, { metodo = 'GET', datos, token } = {}) {
     const errores = cuerpo?.errors && !Array.isArray(cuerpo.errors)
       ? Object.values(cuerpo.errors).flat() : [];
     throw new ErrorApi(
-      cuerpo?.message || errores[0] || 'El servidor no pudo completar la solicitud.',
+      cuerpo?.message || errores[0]
+        || (respuesta.status === 401 && 'Tu sesión venció. Vuelve a iniciar sesión.')
+        || (respuesta.status === 403 && 'Tu cuenta no tiene permiso para hacer esto.')
+        || 'El servidor no pudo completar la solicitud.',
       respuesta.status,
     );
   }
@@ -55,4 +62,9 @@ export const api = {
   categorias: () => solicitar('/categorias'),
   perfil: token => solicitar('/perfil', { token }),
   actualizarPerfil: (token, datos) => solicitar('/perfil', { metodo: 'PUT', token, datos }),
+  empresas: token => solicitar('/empresas', { token }),
+  crearEmpresa: (token, datos) => solicitar('/empresas', { metodo: 'POST', token, datos }),
+  crearPublicacion: (token, datos) => solicitar('/publicaciones', { metodo: 'POST', token, datos }),
+  editarPublicacion: (token, id, datos) => solicitar(`/publicaciones/${id}`, { metodo: 'PATCH', token, datos }),
+  eliminarPublicacion: (token, id) => solicitar(`/publicaciones/${id}`, { metodo: 'DELETE', token }),
 };

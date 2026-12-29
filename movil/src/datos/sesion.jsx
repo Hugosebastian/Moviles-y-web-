@@ -9,6 +9,19 @@ const CLAVE = 'compraventa.sesion';
 // En la vista previa web no hay almacenamiento seguro: la sesión vive solo en memoria.
 const PUEDE_GUARDAR = Platform.OS !== 'web';
 
+// Lee los roles que la API guardó en el token. Solo decide qué pantalla mostrar:
+// los permisos los comprueba siempre la API.
+function tieneRol(token, rol) {
+  try {
+    const parte = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    const datos = JSON.parse(atob(parte.padEnd(Math.ceil(parte.length / 4) * 4, '=')));
+    const roles = datos.role ?? datos['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'];
+    return [].concat(roles ?? []).includes(rol);
+  } catch {
+    return false;
+  }
+}
+
 const Contexto = createContext(null);
 export const useSesion = () => useContext(Contexto);
 
@@ -38,17 +51,33 @@ export function ProveedorSesion({ children }) {
     }
   }, []);
 
+  // Devuelve true si la cuenta tiene el rol Emprendedor.
   const entrar = useCallback(async (run, contrasena) => {
     const { token, expiraUtc, usuario } = await api.iniciarSesion(run, contrasena);
     await cambiar({ token, expiraUtc, usuario });
+    return tieneRol(token, 'Emprendedor');
   }, [cambiar]);
 
   const entrarEjemplo = useCallback(
     () => setSesion({ token: null, usuario: USUARIO_EJEMPLO }), []);
   const salir = useCallback(() => cambiar(null), [cambiar]);
 
+  const token = sesion?.token;
+
+  // Ejecuta una llamada con el token. Si venció (dura 2 horas), vuelve al inicio de sesión.
+  const conToken = useCallback(async accion => {
+    try {
+      return await accion(token);
+    } catch (e) {
+      if (e.estado === 401) salir();
+      throw e;
+    }
+  }, [token, salir]);
+
+  const esVendedor = useMemo(() => MODO_EJEMPLO || tieneRol(token, 'Emprendedor'), [token]);
+
   const valor = useMemo(
-    () => ({ sesion, lista, entrar, entrarEjemplo, salir }),
-    [sesion, lista, entrar, entrarEjemplo, salir]);
+    () => ({ sesion, lista, entrar, entrarEjemplo, salir, conToken, esVendedor }),
+    [sesion, lista, entrar, entrarEjemplo, salir, conToken, esVendedor]);
   return <Contexto.Provider value={valor}>{children}</Contexto.Provider>;
 }

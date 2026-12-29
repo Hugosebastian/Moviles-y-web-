@@ -9,6 +9,7 @@ import AppButton from '../components/atoms/Button';
 import Campo from '../components/atoms/Campo';
 import { api, MODO_EJEMPLO } from '../datos/api';
 import { FUENTES } from '../tema';
+import { useFormulario } from '../useFormulario';
 import { correoValido, edad, fechaISO, formatearFecha, formatearRun, runValido } from '../utiles';
 
 const VACIO = { nombre: '', correo: '', run: '', fecha: '', clave: '', repetir: '' };
@@ -27,26 +28,14 @@ function validar(d) {
 }
 
 export default function Registro() {
-  const [datos, setDatos] = useState(VACIO);
-  const [errores, setErrores] = useState({});
+  const { datos, campo, revisar } = useFormulario(VACIO);
   const [fallo, setFallo] = useState('');
   const [enviando, setEnviando] = useState(false);
 
-  const campo = (clave, formato = t => t) => ({
-    value: datos[clave],
-    error: errores[clave],
-    onChangeText: t => {
-      setDatos(d => ({ ...d, [clave]: formato(t) }));
-      setErrores(e => ({ ...e, [clave]: undefined }));
-    },
-  });
-
   const registrar = async () => {
     if (enviando) return;
-    const encontrados = validar(datos);
-    setErrores(encontrados);
-    setFallo(Object.keys(encontrados).length ? 'Revisa los campos marcados.' : '');
-    if (Object.keys(encontrados).length) return;
+    if (!revisar(validar(datos))) return setFallo('Revisa los campos marcados.');
+    setFallo('');
     if (MODO_EJEMPLO) return setFallo('Conecta la app a la API para crear cuentas.');
     setEnviando(true);
     try {

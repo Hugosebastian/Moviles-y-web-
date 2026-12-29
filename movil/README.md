@@ -52,8 +52,9 @@ Al terminar, abre el enlace que entrega EAS en el teléfono e instala el APK. El
 | --- | --- |
 | Iniciar sesión, registro, perfil | Conectadas a la API |
 | Inicio, búsqueda, categorías, detalle | Conectadas a la API (sin fotos: la API no las entrega) |
+| Registrar empresa, vender, mis publicaciones | Conectadas a la API. Toda empresa queda en la comuna de prueba 9001, igual que en el sitio web |
 | Carrito y favoritos | Solo en memoria: se borran al cerrar la app |
-| Comprar, mis compras, mis ventas, vender, ofertas, ayuda, empresa, chat, cotización, administrador | Pendientes |
+| Comprar, mis compras, mis ventas, ofertas, ayuda, chat, cotización, administrador | Pendientes |
 
 ## Estructura
 

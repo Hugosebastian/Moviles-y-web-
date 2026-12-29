@@ -59,7 +59,7 @@ export default function Encabezado() {
       <View style={estilos.menu}>
         <Enlace texto={categoria ? categoria.toUpperCase() : 'CATEGORÍAS'} onPress={() => setMenu(true)} />
         <Enlace texto="OFERTAS" onPress={() => pendiente('Ofertas')} />
-        <Enlace texto="VENDER" onPress={() => pendiente('Vender')} />
+        <Enlace texto="VENDER" onPress={() => router.navigate('/vender')} />
         <Enlace texto="AYUDA" onPress={() => pendiente('Ayuda')} />
       </View>
       {MODO_EJEMPLO && <Text style={estilos.ejemplo}>Modo de ejemplo: los datos no son reales</Text>}

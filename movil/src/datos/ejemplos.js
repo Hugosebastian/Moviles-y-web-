@@ -2,6 +2,7 @@
 const p = (id, titulo, precioNum, categoria, empresaNombre, tipo = 'producto', stock = 10) => ({
   id, titulo, precioNum, categoria, empresaNombre, tipo,
   stock: tipo === 'producto' ? stock : null,
+  vendedorRun: empresaNombre === 'Digitel' ? '11111111-1' : '22222222-2',
   descripcion: 'Publicación de ejemplo tomada del diseño.',
 });
 
@@ -19,6 +20,8 @@ export const PUBLICACIONES_EJEMPLO = [
 
 export const CATEGORIAS_EJEMPLO = ['Tecnología', 'Vestuario', 'Hogar', 'Deportes', 'Servicios']
   .map((nombre, i) => ({ id: i + 1, nombre }));
+
+export const EMPRESA_EJEMPLO = { rut: '76123456-0', nombre: 'Digitel' };
 
 export const USUARIO_EJEMPLO = {
   run: '11111111-1',
