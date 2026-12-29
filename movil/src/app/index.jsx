@@ -7,8 +7,9 @@ import Aviso from '../components/atoms/Aviso';
 import AppButton from '../components/atoms/Button';
 import LoginForm from '../components/molecules/LoginForm';
 import { MODO_EJEMPLO } from '../datos/api';
+import { RUN_ADMIN, RUN_CLIENTE } from '../datos/ejemplos';
 import { useSesion } from '../datos/sesion';
-import { FUENTES } from '../tema';
+import { COLORES, FUENTES } from '../tema';
 
 export default function IniciarSesion() {
   const { entrar, entrarEjemplo } = useSesion();
@@ -26,7 +27,8 @@ export default function IniciarSesion() {
           <Text style={[estilos.texto, { textAlign: 'center' }]}>
             La app todavía no está conectada a la API. Puedes recorrerla con datos de ejemplo.
           </Text>
-          <AppButton label="Entrar con datos de ejemplo" onPress={entrarEjemplo} />
+          <AppButton label="Entrar con datos de ejemplo" onPress={() => entrarEjemplo(RUN_CLIENTE)} />
+          <AppButton label="Entrar como administrador" color={COLORES.blanco} style={{ borderWidth: 2 }} onPress={() => entrarEjemplo(RUN_ADMIN)} />
         </>
       ) : (
         <LoginForm onSubmit={entrar} />

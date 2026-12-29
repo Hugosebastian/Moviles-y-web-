@@ -14,7 +14,9 @@ npx expo start
 
 Escanea el código QR con Expo Go (Android) o con la cámara (iPhone). El computador y el celular deben estar en la misma red wifi.
 
-Sin configuración, la app abre en **modo de ejemplo**, con los productos del diseño.
+Sin configuración, la app abre en **modo de ejemplo**: puedes recorrerla completa sin la Raspberry Pi. Hay dos entradas, "Entrar con datos de ejemplo" (cliente y vendedor) y "Entrar como administrador".
+
+En este modo los datos son inventados y los cambios se guardan solo en ese teléfono. Las compras no cobran dinero. "Restablecer datos de ejemplo", en Mi perfil, borra los cambios.
 
 ## Conectarla a la API
 
@@ -53,12 +55,23 @@ Al terminar, abre el enlace que entrega EAS en el teléfono e instala el APK. El
 | Iniciar sesión, registro, perfil | Conectadas a la API |
 | Inicio, búsqueda, categorías, detalle | Conectadas a la API (sin fotos: la API no las entrega) |
 | Registrar empresa, vender, mis publicaciones | Conectadas a la API. Toda empresa queda en la comuna de prueba 9001, igual que en el sitio web |
+| Administrador: totales, bloquear cuentas, editar y eliminar publicaciones | Conectadas a la API. El gráfico de crecimiento solo aparece en modo de ejemplo |
 | Carrito y favoritos | Solo en memoria: se borran al cerrar la app |
-| Comprar, mis compras, mis ventas, ofertas, ayuda, chat, cotización, administrador | Pendientes |
+| Ayuda | Textos fijos |
+| Comprar, comprobante, mis compras, mis ventas, chat, cotización, ofertas | **Solo en modo de ejemplo**: la API todavía no los tiene |
+
+### Pasar una función de ejemplo a la API
+
+Con la API conectada, la app nunca mezcla datos de ejemplo: esas pantallas avisan que la API todavía no tiene la función. Cuando la API la tenga:
+
+1. En `src/datos/api.js`, reemplaza la línea `falta(...)` de esa función por su llamada a `solicitar(...)`. Debe devolver lo mismo que la función con igual nombre de `apiEjemplo.js`.
+2. Cuando estén todas, cambia `HAY_COMPRAS` a `true` en el mismo archivo.
+
+Las pantallas no cambian. Las ofertas aparecen solas si la API entrega `precioAnterior` en cada publicación.
 
 ## Estructura
 
 - `src/app/`: pantallas (cada archivo es una ruta de Expo Router).
 - `src/components/`: `atoms`, `molecules` y `templates`, con React Native Paper.
-- `src/datos/`: API, sesión (token en `expo-secure-store`), carrito y datos de ejemplo.
+- `src/datos/`: API, sesión (token en `expo-secure-store`), carrito y API de ejemplo (`apiEjemplo.js` y `ejemplos.js`).
 - `src/tema.js`: colores y tipografías del diseño.

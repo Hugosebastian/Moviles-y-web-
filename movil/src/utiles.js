@@ -64,3 +64,15 @@ export function fechaVisible(iso) {
   const partes = String(iso ?? '').match(/^(\d{4})-(\d{2})-(\d{2})/);
   return partes ? `${partes[3]}/${partes[2]}/${partes[1]}` : '';
 }
+
+const dos = n => String(n).padStart(2, '0');
+
+// Fecha y hora con el reloj del teléfono, a partir de una fecha ISO completa.
+export function fechaLocal(iso) {
+  const f = new Date(iso);
+  return `${dos(f.getDate())}/${dos(f.getMonth() + 1)}/${f.getFullYear()}`;
+}
+export function horaLocal(iso) {
+  const f = new Date(iso);
+  return `${dos(f.getHours())}:${dos(f.getMinutes())}`;
+}

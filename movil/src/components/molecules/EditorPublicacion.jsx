@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Dialog, Portal, Text } from 'react-native-paper';
+import { Text } from 'react-native-paper';
 import { esServicio } from '../../datos/tienda';
 import { COLORES, FUENTES } from '../../tema';
 import { useFormulario } from '../../useFormulario';
@@ -9,6 +9,7 @@ import Aviso from '../atoms/Aviso';
 import AppButton from '../atoms/Button';
 import Campo from '../atoms/Campo';
 import Icono from '../atoms/Icono';
+import Confirmacion from './Confirmacion';
 
 // Tarjeta de "Productos/Servicios publicados": cambia stock y precio, o elimina.
 export default function EditorPublicacion({ item, numero, onGuardar, onEliminar }) {
@@ -59,16 +60,10 @@ export default function EditorPublicacion({ item, numero, onGuardar, onEliminar 
         <AppButton label="Eliminar" color="#ff383c" disabled={ocupado} onPress={() => setPreguntar(true)} style={estilos.boton} />
         <AppButton label="Confirmar" color={COLORES.verde} disabled={ocupado} onPress={confirmar} style={estilos.boton} />
       </View>
-      <Portal>
-        <Dialog visible={preguntar} onDismiss={() => setPreguntar(false)} style={{ backgroundColor: COLORES.blanco }}>
-          <Dialog.Title>¿Eliminar publicación?</Dialog.Title>
-          <Dialog.Content><Text style={estilos.texto}>{item.titulo} dejará de verse en el catálogo.</Text></Dialog.Content>
-          <Dialog.Actions>
-            <AppButton label="Cancelar" color={COLORES.blanco} onPress={() => setPreguntar(false)} />
-            <AppButton label="Sí, eliminar" color="#ff383c" onPress={() => { setPreguntar(false); ejecutar(onEliminar); }} />
-          </Dialog.Actions>
-        </Dialog>
-      </Portal>
+      <Confirmacion
+        visible={preguntar} titulo="¿Eliminar publicación?" texto={`${item.titulo} dejará de verse en el catálogo.`}
+        accion="Sí, eliminar" onCerrar={() => setPreguntar(false)} onConfirmar={() => ejecutar(onEliminar)}
+      />
     </View>
   );
 }

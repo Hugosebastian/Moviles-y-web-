@@ -2,7 +2,7 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from 'react-native-paper';
 import { router } from 'expo-router';
-import { useTienda } from '../../datos/tienda';
+import { enOferta, useTienda } from '../../datos/tienda';
 import { COLORES, FUENTES } from '../../tema';
 import { formatoCLP } from '../../utiles';
 import BotonIcono from '../atoms/BotonIcono';
@@ -26,7 +26,10 @@ export default function TarjetaProducto({ item }) {
         </View>
       </View>
       <View style={estilos.abajo}>
-        <Text style={estilos.precio} numberOfLines={1} adjustsFontSizeToFit>{formatoCLP(item.precioNum)}</Text>
+        <View style={{ flex: 1 }}>
+          {enOferta(item) && <Text style={estilos.anterior} accessibilityLabel={`Antes ${formatoCLP(item.precioAnterior)}`}>{formatoCLP(item.precioAnterior)}</Text>}
+          <Text style={estilos.precio} numberOfLines={1} adjustsFontSizeToFit>{formatoCLP(item.precioNum)}</Text>
+        </View>
         <Pressable
           style={estilos.detalle} hitSlop={10} accessibilityRole="button"
           accessibilityLabel={`Ver detalle: ${item.titulo}`}
@@ -48,7 +51,8 @@ const estilos = StyleSheet.create({
   textos: { flex: 1, gap: 2 },
   titulo: { fontFamily: FUENTES.seminegrita, fontSize: 12, lineHeight: 15 },
   abajo: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 6 },
-  precio: { flex: 1, fontFamily: FUENTES.normal, fontSize: 15 },
+  anterior: { fontFamily: FUENTES.normal, fontSize: 12, color: COLORES.textoSuave, textDecorationLine: 'line-through' },
+  precio: { fontFamily: FUENTES.normal, fontSize: 15 },
   detalle: { backgroundColor: COLORES.verde, paddingHorizontal: 10, paddingVertical: 5 },
   detalleTexto: { fontFamily: FUENTES.media, fontSize: 12 },
 });

@@ -1,5 +1,7 @@
 // Cliente de la API .NET del proyecto. Todas las respuestas tienen la forma
-// { success, message, data, errors }.
+// { success, message, data, errors }. Sin EXPO_PUBLIC_API_URL se usa apiEjemplo.js.
+import { apiEjemplo } from './apiEjemplo';
+
 const URL_API = (process.env.EXPO_PUBLIC_API_URL ?? '').trim().replace(/\/+$/, '');
 
 export const MODO_EJEMPLO = !URL_API;
@@ -54,7 +56,11 @@ async function solicitar(ruta, { metodo = 'GET', datos, token } = {}) {
   return cuerpo.data;
 }
 
-export const api = {
+// Funciones del diseño que la API todavía no tiene. Cuando exista cada una, reemplaza la línea
+// por su llamada a solicitar(...) con el mismo nombre: las pantallas no cambian.
+const falta = que => async () => { throw new ErrorApi(`La API todavía no tiene ${que}.`, 501); };
+
+const apiReal = {
   iniciarSesion: (run, contrasena) =>
     solicitar('/auth/login', { metodo: 'POST', datos: { run, contrasena } }),
   registrar: datos => solicitar('/usuarios', { metodo: 'POST', datos }),
@@ -67,4 +73,28 @@ export const api = {
   crearPublicacion: (token, datos) => solicitar('/publicaciones', { metodo: 'POST', token, datos }),
   editarPublicacion: (token, id, datos) => solicitar(`/publicaciones/${id}`, { metodo: 'PATCH', token, datos }),
   eliminarPublicacion: (token, id) => solicitar(`/publicaciones/${id}`, { metodo: 'DELETE', token }),
+
+  adminResumen: token => solicitar('/admin/resumen', { token }),
+  adminEstadoUsuario: (token, run, estado) =>
+    solicitar(`/admin/usuarios/${run}/estado`, { metodo: 'PATCH', token, datos: { estado } }),
+  adminEditarPublicacion: (token, id, datos) => solicitar(`/admin/publicaciones/${id}`, { metodo: 'PATCH', token, datos }),
+  adminEliminarPublicacion: (token, id) => solicitar(`/admin/publicaciones/${id}`, { metodo: 'DELETE', token }),
+
+  crearPedido: falta('compras'),
+  pedidos: falta('compras'),
+  pedido: falta('compras'),
+  calificar: falta('calificaciones'),
+  ventas: falta('ventas'),
+  cambiarEstadoVenta: falta('ventas'),
+  conversaciones: falta('mensajes'),
+  conversacion: falta('mensajes'),
+  enviarMensaje: falta('mensajes'),
+  crearCotizacion: falta('cotizaciones'),
+  cotizaciones: falta('cotizaciones'),
 };
+
+export const api = MODO_EJEMPLO ? apiEjemplo : apiReal;
+
+// Compras, ventas, mensajes y cotizaciones solo existen en el modo de ejemplo.
+// Cámbialo a true cuando la API las tenga.
+export const HAY_COMPRAS = MODO_EJEMPLO;

@@ -1,25 +1,29 @@
-// Pantalla /carrito: cantidades y resumen de compra.
+// Pantalla /carrito: cantidades, despacho, medio de pago y compra (simulada: no cobra nada).
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from 'react-native-paper';
 import { router } from 'expo-router';
 import Marco from '../../components/templates/Marco';
+import Aviso from '../../components/atoms/Aviso';
 import AppButton from '../../components/atoms/Button';
 import BotonIcono from '../../components/atoms/BotonIcono';
+import Fila from '../../components/atoms/Fila';
 import ImagenProducto from '../../components/atoms/ImagenProducto';
+import Selector from '../../components/atoms/Selector';
+import { api, HAY_COMPRAS } from '../../datos/api';
+import { calcularTotales, MEDIOS_PAGO, REGIONES } from '../../datos/calculos';
+import { useSesion } from '../../datos/sesion';
 import { maximo, useTienda } from '../../datos/tienda';
 import { COLORES, FUENTES } from '../../tema';
 import { formatoCLP } from '../../utiles';
 
-const Fila = ({ nombre, valor }) => (
-  <View style={estilos.fila}><Text style={estilos.texto}>{nombre}</Text><Text style={estilos.texto}>{valor}</Text></View>
-);
-
 export default function Carrito() {
-  const { publicaciones, carrito, cambiarCantidad } = useTienda();
-  const lineas = carrito.flatMap(({ id, cantidad }) => {
-    const item = publicaciones.find(p => p.id === id);
-    return item ? [{ item, cantidad }] : [];
-  });
+  const { lineas, cambiarCantidad, vaciarCarrito, recargar } = useTienda();
+  const { conToken } = useSesion();
+  const [region, setRegion] = useState(null);
+  const [medioPago, setMedioPago] = useState('Debito');
+  const [error, setError] = useState('');
+  const [comprando, setComprando] = useState(false);
 
   if (!lineas.length) {
     return (
@@ -32,8 +36,26 @@ export default function Carrito() {
   }
 
   const unidades = lineas.reduce((s, l) => s + l.cantidad, 0);
-  const subtotal = lineas.reduce((s, l) => s + l.item.precioNum * l.cantidad, 0);
-  const iva = Math.round(subtotal * 0.19); // Igual que el sitio web y el diseño: se suma al precio.
+  const totales = calcularTotales(lineas.map(l => ({ ...l.item, cantidad: l.cantidad })), region);
+  const faltaRegion = totales.conDespacho && !region;
+
+  const comprar = async () => {
+    if (comprando) return;
+    if (faltaRegion) return setError('Elige la ubicación de despacho.');
+    setError('');
+    setComprando(true);
+    try {
+      const { id } = await conToken(t => api.crearPedido(t, {
+        lineas: lineas.map(l => ({ id: l.item.id, cantidad: l.cantidad })), region, medioPago,
+      }));
+      vaciarCarrito();
+      recargar(); // El stock cambió.
+      router.replace({ pathname: '/compra/[id]', params: { id: String(id), nueva: '1' } });
+    } catch (e) {
+      setError(e.message);
+      setComprando(false);
+    }
+  };
 
   return (
     <Marco>
@@ -59,13 +81,28 @@ export default function Carrito() {
       <View style={estilos.resumen}>
         <Text style={estilos.titulo}>Resumen de compra</Text>
         <View style={estilos.divisor} />
-        <Fila nombre={`Productos (${unidades})`} valor={formatoCLP(subtotal)} />
-        <Fila nombre="IVA (19%)" valor={formatoCLP(iva)} />
-        <Fila nombre="Costo envío" valor="Por definir" />
+        <Fila nombre={`Productos (${unidades})`} valor={formatoCLP(totales.subtotal)} />
+        <Fila nombre="IVA (19%)" valor={formatoCLP(totales.iva)} />
+        {HAY_COMPRAS && totales.conDespacho && (
+          <Selector
+            etiqueta="Elige ubicación de despacho" valor={region} onCambio={v => { setRegion(v); setError(''); }}
+            opciones={REGIONES.map(r => ({ valor: r.nombre, texto: r.nombre }))}
+          />
+        )}
+        <Fila nombre="Costo envío" valor={faltaRegion ? 'Por definir' : formatoCLP(totales.envio)} />
         <View style={estilos.divisor} />
-        <Fila nombre="Total sin envío" valor={formatoCLP(subtotal + iva)} />
-        <AppButton label="COMPRAR" color={COLORES.azul} disabled style={{ alignSelf: 'center', minWidth: 155, borderRadius: 50 }} />
-        <Text style={[estilos.empresa, { textAlign: 'center' }]}>La compra se activará cuando la API permita crear pedidos.</Text>
+        <Fila destacada nombre={faltaRegion ? 'Total sin envío' : 'Total'} valor={formatoCLP(totales.total)} />
+        {HAY_COMPRAS && <Selector etiqueta="Seleccionar medio de pago" opciones={MEDIOS_PAGO} valor={medioPago} onCambio={setMedioPago} />}
+        <Aviso texto={error} />
+        <AppButton
+          label="COMPRAR" color={COLORES.azul} disabled={!HAY_COMPRAS} loading={comprando} onPress={comprar}
+          style={{ alignSelf: 'center', minWidth: 155, borderRadius: 50 }}
+        />
+        {HAY_COMPRAS && <AppButton label="Pedir cotización" color={COLORES.blanco} style={{ alignSelf: 'center', borderWidth: 2 }} onPress={() => router.push('/cotizacion')} />}
+        <Text style={[estilos.empresa, { textAlign: 'center' }]}>
+          {HAY_COMPRAS ? 'Compra de prueba: no se cobra dinero ni se piden datos de tarjeta.'
+            : 'La compra se activará cuando la API permita crear pedidos.'}
+        </Text>
       </View>
     </Marco>
   );
@@ -83,5 +120,4 @@ const estilos = StyleSheet.create({
   },
   resumen: { backgroundColor: COLORES.tarjeta, borderWidth: 2, borderColor: COLORES.azul, borderRadius: 10, padding: 16, gap: 12 },
   divisor: { height: 1, backgroundColor: COLORES.negro, marginHorizontal: -16 },
-  fila: { flexDirection: 'row', justifyContent: 'space-between' },
 });

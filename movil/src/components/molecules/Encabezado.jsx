@@ -5,6 +5,7 @@ import { Text } from 'react-native-paper';
 import { router, usePathname } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MODO_EJEMPLO } from '../../datos/api';
+import { useSesion } from '../../datos/sesion';
 import { useTienda } from '../../datos/tienda';
 import { COLORES, FUENTES } from '../../tema';
 import BotonIcono from '../atoms/BotonIcono';
@@ -17,10 +18,9 @@ function Enlace({ texto, onPress }) {
   );
 }
 
-const pendiente = titulo => router.navigate({ pathname: '/pendiente', params: { titulo } });
-
 export default function Encabezado() {
   const margen = useSafeAreaInsets();
+  const { esAdmin } = useSesion();
   const ruta = usePathname();
   const { carrito, busqueda, setBusqueda, categorias, categoria, setCategoria } = useTienda();
   const [menu, setMenu] = useState(false);
@@ -40,12 +40,12 @@ export default function Encabezado() {
         </Pressable>
         <View style={{ flex: 1, gap: 10 }}>
           <View style={estilos.acciones}>
-            <Enlace texto="MIS COMPRAS" onPress={() => pendiente('Mis compras')} />
+            <Enlace texto="MIS COMPRAS" onPress={() => router.navigate('/compras')} />
             <View>
               <BotonIcono nombre="carrito" etiqueta={`Carrito, ${unidades} productos`} onPress={() => router.navigate('/carrito')} />
               {unidades > 0 && <View pointerEvents="none" style={estilos.contador}><Text style={estilos.contadorTexto}>{unidades}</Text></View>}
             </View>
-            <Enlace texto="Mis ventas" onPress={() => pendiente('Mis ventas')} />
+            <Enlace texto="Mis ventas" onPress={() => router.navigate('/ventas')} />
             <BotonIcono nombre="corazon" etiqueta="Favoritos" onPress={() => router.navigate('/favoritos')} />
             <BotonIcono nombre="cuenta" tamano={30} etiqueta="Mi perfil" onPress={() => router.navigate('/perfil')} />
           </View>
@@ -58,9 +58,10 @@ export default function Encabezado() {
       </View>
       <View style={estilos.menu}>
         <Enlace texto={categoria ? categoria.toUpperCase() : 'CATEGORÍAS'} onPress={() => setMenu(true)} />
-        <Enlace texto="OFERTAS" onPress={() => pendiente('Ofertas')} />
+        <Enlace texto="OFERTAS" onPress={() => router.navigate('/ofertas')} />
         <Enlace texto="VENDER" onPress={() => router.navigate('/vender')} />
-        <Enlace texto="AYUDA" onPress={() => pendiente('Ayuda')} />
+        <Enlace texto="AYUDA" onPress={() => router.navigate('/ayuda')} />
+        {esAdmin && <Enlace texto="ADMIN" onPress={() => router.navigate('/admin')} />}
       </View>
       {MODO_EJEMPLO && <Text style={estilos.ejemplo}>Modo de ejemplo: los datos no son reales</Text>}
 

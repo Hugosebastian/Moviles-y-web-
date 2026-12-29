@@ -9,7 +9,7 @@ import FormularioEmpresa from '../../components/molecules/FormularioEmpresa';
 import FormularioPublicacion from '../../components/molecules/FormularioPublicacion';
 import Aviso from '../../components/atoms/Aviso';
 import AppButton from '../../components/atoms/Button';
-import { api, COMUNA_PRUEBA, MODO_EJEMPLO } from '../../datos/api';
+import { api, COMUNA_PRUEBA } from '../../datos/api';
 import { useSesion } from '../../datos/sesion';
 import { useTienda } from '../../datos/tienda';
 import { COLORES } from '../../tema';
@@ -32,7 +32,6 @@ export default function Vender() {
   };
 
   const publicar = async datos => {
-    if (MODO_EJEMPLO) throw new Error('Conecta la app a la API para publicar.');
     await conToken(t => api.crearPublicacion(t, datos));
     await recargar();
   };

@@ -1,13 +1,13 @@
 // Catálogo, carrito, favoritos y filtros compartidos por las pantallas.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { api, MODO_EJEMPLO } from './api';
-import { CATEGORIAS_EJEMPLO, EMPRESA_EJEMPLO, PUBLICACIONES_EJEMPLO } from './ejemplos';
+import { api } from './api';
 import { useSesion } from './sesion';
 
 const Contexto = createContext(null);
 export const useTienda = () => useContext(Contexto);
 
 export const esServicio = item => item?.tipo === 'servicio';
+export const enOferta = item => item.precioAnterior > item.precioNum;
 export const maximo = item => (esServicio(item) ? 1 : Math.max(0, item?.stock ?? 0));
 
 // Se monta solo con la sesión iniciada: al salir, el carrito y los favoritos se borran.
@@ -28,9 +28,7 @@ export function ProveedorTienda({ children }) {
     setCargando(true);
     setError('');
     try {
-      const [items, cats] = MODO_EJEMPLO
-        ? [PUBLICACIONES_EJEMPLO, CATEGORIAS_EJEMPLO]
-        : await Promise.all([api.publicaciones(), api.categorias().catch(() => [])]);
+      const [items, cats] = await Promise.all([api.publicaciones(), api.categorias().catch(() => [])]);
       setPublicaciones(items ?? []);
       setCategorias(cats ?? []);
     } catch (e) {
@@ -45,7 +43,7 @@ export function ProveedorTienda({ children }) {
   const cargarEmpresas = useCallback(async () => {
     setErrorEmpresas('');
     try {
-      setEmpresas(MODO_EJEMPLO ? [EMPRESA_EJEMPLO] : await conToken(api.empresas) ?? []);
+      setEmpresas(await conToken(api.empresas) ?? []);
     } catch (e) {
       setErrorEmpresas(e.message);
     }
@@ -62,13 +60,20 @@ export function ProveedorTienda({ children }) {
       : [...actual, { id: item.id, cantidad: nueva }];
   }), []);
 
+  // Publicaciones del carrito con su cantidad. Las que ya no existen se omiten.
+  const lineas = useMemo(() => carrito.flatMap(({ id, cantidad }) => {
+    const item = publicaciones.find(p => p.id === id);
+    return item ? [{ item, cantidad }] : [];
+  }), [carrito, publicaciones]);
+  const vaciarCarrito = useCallback(() => setCarrito([]), []);
+
   const valor = useMemo(() => ({
     publicaciones, categorias, cargando, error, recargar,
     empresas, errorEmpresas, cargarEmpresas,
     favoritos, alternarFavorito,
-    carrito, cambiarCantidad,
+    carrito, lineas, cambiarCantidad, vaciarCarrito,
     busqueda, setBusqueda, categoria, setCategoria,
   }), [publicaciones, categorias, cargando, error, recargar, empresas, errorEmpresas,
-    cargarEmpresas, favoritos, alternarFavorito, carrito, cambiarCantidad, busqueda, categoria]);
+    cargarEmpresas, favoritos, alternarFavorito, carrito, lineas, cambiarCantidad, vaciarCarrito, busqueda, categoria]);
   return <Contexto.Provider value={valor}>{children}</Contexto.Provider>;
 }

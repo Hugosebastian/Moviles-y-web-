@@ -8,14 +8,13 @@ import Aviso from '../../components/atoms/Aviso';
 import AppButton from '../../components/atoms/Button';
 import Campo from '../../components/atoms/Campo';
 import Icono from '../../components/atoms/Icono';
-import { api, MODO_EJEMPLO } from '../../datos/api';
-import { USUARIO_EJEMPLO } from '../../datos/ejemplos';
+import { api, HAY_COMPRAS, MODO_EJEMPLO } from '../../datos/api';
 import { useSesion } from '../../datos/sesion';
 import { COLORES, FUENTES } from '../../tema';
 import { correoValido, fechaVisible } from '../../utiles';
 
 export default function Perfil() {
-  const { sesion, salir, esVendedor } = useSesion();
+  const { sesion, salir, esVendedor, esAdmin } = useSesion();
   const token = sesion?.token;
   const [perfil, setPerfil] = useState(null);
   const [nombre, setNombre] = useState('');
@@ -32,7 +31,7 @@ export default function Perfil() {
   const cargar = useCallback(async () => {
     setAviso(null);
     try {
-      const datos = MODO_EJEMPLO ? USUARIO_EJEMPLO : await api.perfil(token);
+      const datos = await api.perfil(token);
       setPerfil(datos);
       setNombre(datos.nombreCompleto);
       setCorreo(datos.correo);
@@ -49,7 +48,6 @@ export default function Perfil() {
       return setAviso({ tipo: 'error', texto: 'Escribe tu nombre completo.' });
     }
     if (!correoValido(cambios.correo)) return setAviso({ tipo: 'error', texto: 'Escribe un correo válido.' });
-    if (MODO_EJEMPLO) return setAviso({ tipo: 'error', texto: 'Conecta la app a la API para guardar cambios.' });
     setGuardando(true);
     setAviso(null);
     try {
@@ -64,6 +62,14 @@ export default function Perfil() {
   };
 
   const lapiz = <Icono nombre="lapiz" />;
+  const enlaces = [
+    esAdmin && ['Panel de administrador', () => router.navigate('/admin')],
+    esVendedor && ['Mis publicaciones', () => router.navigate('/publicaciones')],
+    HAY_COMPRAS && ['Mensajes', () => router.navigate('/chats')],
+    HAY_COMPRAS && ['Mis cotizaciones', () => router.navigate('/cotizaciones')],
+    MODO_EJEMPLO && ['Restablecer datos de ejemplo', async () => { await api.restablecer(); salir(); }],
+    ['Cerrar sesión', salir],
+  ].filter(Boolean);
   const sinCambios = nombre.trim() === perfil?.nombreCompleto && correo.trim() === perfil?.correo;
 
   return (
@@ -85,13 +91,9 @@ export default function Perfil() {
           <AppButton label="Reintentar" onPress={cargar} style={estilos.boton} />
         </>
       ) : <Text style={estilos.nombre}>Cargando...</Text>}
-      {esVendedor && (
-        <AppButton
-          label="Mis publicaciones" color={COLORES.blanco} style={[estilos.boton, { borderWidth: 2 }]}
-          onPress={() => router.navigate('/publicaciones')}
-        />
-      )}
-      <AppButton label="Cerrar sesión" onPress={salir} color={COLORES.blanco} style={[estilos.boton, { borderWidth: 2 }]} />
+      {enlaces.map(([texto, accion]) => (
+        <AppButton key={texto} label={texto} color={COLORES.blanco} style={[estilos.boton, { borderWidth: 2 }]} onPress={accion} />
+      ))}
     </Marco>
   );
 }

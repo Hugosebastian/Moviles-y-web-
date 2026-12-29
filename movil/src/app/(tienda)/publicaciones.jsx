@@ -6,7 +6,7 @@ import Marco from '../../components/templates/Marco';
 import EditorPublicacion from '../../components/molecules/EditorPublicacion';
 import Aviso from '../../components/atoms/Aviso';
 import AppButton from '../../components/atoms/Button';
-import { api, MODO_EJEMPLO } from '../../datos/api';
+import { api } from '../../datos/api';
 import { useSesion } from '../../datos/sesion';
 import { useTienda } from '../../datos/tienda';
 import { FUENTES } from '../../tema';
@@ -17,7 +17,6 @@ export default function Publicaciones() {
   const propias = publicaciones.filter(p => p.vendedorRun === sesion?.usuario.run);
 
   const enviar = async accion => {
-    if (MODO_EJEMPLO) throw new Error('Conecta la app a la API para guardar cambios.');
     await conToken(accion);
     await recargar();
   };

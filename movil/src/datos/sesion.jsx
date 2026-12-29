@@ -3,7 +3,6 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { Platform } from 'react-native';
 import * as SecureStore from 'expo-secure-store';
 import { api, MODO_EJEMPLO } from './api';
-import { USUARIO_EJEMPLO } from './ejemplos';
 
 const CLAVE = 'compraventa.sesion';
 // En la vista previa web no hay almacenamiento seguro: la sesión vive solo en memoria.
@@ -58,8 +57,9 @@ export function ProveedorSesion({ children }) {
     return tieneRol(token, 'Emprendedor');
   }, [cambiar]);
 
-  const entrarEjemplo = useCallback(
-    () => setSesion({ token: null, usuario: USUARIO_EJEMPLO }), []);
+  // Modo de ejemplo: el RUN hace de token y los roles vienen con el usuario.
+  const entrarEjemplo = useCallback(async run =>
+    setSesion({ token: run, usuario: await api.perfil(run) }), []);
   const salir = useCallback(() => cambiar(null), [cambiar]);
 
   const token = sesion?.token;
@@ -75,9 +75,11 @@ export function ProveedorSesion({ children }) {
   }, [token, salir]);
 
   const esVendedor = useMemo(() => MODO_EJEMPLO || tieneRol(token, 'Emprendedor'), [token]);
+  const esAdmin = useMemo(() => (MODO_EJEMPLO
+    ? Boolean(sesion?.usuario.tipoPerfil.includes('Administrador')) : tieneRol(token, 'Administrador')), [sesion, token]);
 
   const valor = useMemo(
-    () => ({ sesion, lista, entrar, entrarEjemplo, salir, conToken, esVendedor }),
-    [sesion, lista, entrar, entrarEjemplo, salir, conToken, esVendedor]);
+    () => ({ sesion, lista, entrar, entrarEjemplo, salir, conToken, esVendedor, esAdmin }),
+    [sesion, lista, entrar, entrarEjemplo, salir, conToken, esVendedor, esAdmin]);
   return <Contexto.Provider value={valor}>{children}</Contexto.Provider>;
 }
