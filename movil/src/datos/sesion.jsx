@@ -1,3 +1,4 @@
+// Sesión del usuario. El token se guarda cifrado con expo-secure-store; la contraseña nunca se guarda.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { Platform } from 'react-native';
 import * as SecureStore from 'expo-secure-store';

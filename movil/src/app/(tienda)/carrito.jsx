@@ -1,7 +1,11 @@
-import { StyleSheet, Text, View } from 'react-native';
+// Pantalla /carrito: cantidades y resumen de compra.
+import { StyleSheet, View } from 'react-native';
+import { Text } from 'react-native-paper';
 import { router } from 'expo-router';
-import Marco from '../../componentes/Marco';
-import { Boton, BotonIcono, ImagenProducto } from '../../componentes/basicos';
+import Marco from '../../components/templates/Marco';
+import AppButton from '../../components/atoms/Button';
+import BotonIcono from '../../components/atoms/BotonIcono';
+import ImagenProducto from '../../components/atoms/ImagenProducto';
 import { maximo, useTienda } from '../../datos/tienda';
 import { COLORES, FUENTES } from '../../tema';
 import { formatoCLP } from '../../utiles';
@@ -22,7 +26,7 @@ export default function Carrito() {
       <Marco>
         <Text style={estilos.titulo} accessibilityRole="header">Todos los productos</Text>
         <Text style={[estilos.texto, { textAlign: 'center' }]}>Tu carrito está vacío.</Text>
-        <Boton titulo="Ver productos" onPress={() => router.navigate('/inicio')} style={{ alignSelf: 'center' }} />
+        <AppButton label="Ver productos" onPress={() => router.navigate('/inicio')} style={{ alignSelf: 'center' }} />
       </Marco>
     );
   }
@@ -60,7 +64,7 @@ export default function Carrito() {
         <Fila nombre="Costo envío" valor="Por definir" />
         <View style={estilos.divisor} />
         <Fila nombre="Total sin envío" valor={formatoCLP(subtotal + iva)} />
-        <Boton titulo="COMPRAR" color={COLORES.azul} disabled style={{ alignSelf: 'center', minWidth: 155, borderRadius: 50 }} />
+        <AppButton label="COMPRAR" color={COLORES.azul} disabled style={{ alignSelf: 'center', minWidth: 155, borderRadius: 50 }} />
         <Text style={[estilos.empresa, { textAlign: 'center' }]}>La compra se activará cuando la API permita crear pedidos.</Text>
       </View>
     </Marco>

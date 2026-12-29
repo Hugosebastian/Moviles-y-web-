@@ -26,7 +26,25 @@ EXPO_PUBLIC_API_URL=http://IP_DE_LA_RASPBERRY:5000/api
 
 No pongas contraseñas en ese archivo: las variables `EXPO_PUBLIC_` quedan dentro de la app.
 
-Android bloquea las conexiones `http://` en una app instalada fuera de Expo Go. Antes de generar el APK hay que servir la API con `https://`.
+## Generar el APK con EAS Build
+
+`app.json` y `eas.json` ya están configurados: el perfil `preview` genera un APK. Necesitas una cuenta gratuita en expo.dev.
+
+```bash
+cd movil
+npm ci
+npm install -g eas-cli
+eas login
+eas init
+eas env:create --environment preview --name EXPO_PUBLIC_API_URL --value http://IP_DE_LA_RASPBERRY:5000/api --visibility plaintext
+eas build -p android --profile preview
+```
+
+El paso `eas env:create` es obligatorio: el archivo `.env` no se sube a EAS y, sin esa variable, el APK abre en modo de ejemplo. Si la IP cambia, actualiza la variable y vuelve a compilar.
+
+Al terminar, abre el enlace que entrega EAS en el teléfono e instala el APK. El teléfono debe estar en la misma red que la Raspberry Pi.
+
+> `usesCleartextTraffic` permite conectarse a la API por `http://`. Los datos, incluida la contraseña, viajan sin cifrar: úsalo solo en el laboratorio. Para publicar la app, la API necesita `https://`.
 
 ## Qué funciona
 
@@ -40,6 +58,6 @@ Android bloquea las conexiones `http://` en una app instalada fuera de Expo Go. 
 ## Estructura
 
 - `src/app/`: pantallas (cada archivo es una ruta de Expo Router).
-- `src/componentes/`: encabezado, tarjetas, campos y botones.
-- `src/datos/`: API, sesión, carrito y datos de ejemplo.
+- `src/components/`: `atoms`, `molecules` y `templates`, con React Native Paper.
+- `src/datos/`: API, sesión (token en `expo-secure-store`), carrito y datos de ejemplo.
 - `src/tema.js`: colores y tipografías del diseño.

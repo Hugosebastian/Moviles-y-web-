@@ -1,7 +1,9 @@
 // Mismas reglas que frontend/src/EmpresaUtils.js y frontend/src/validaciones.js.
+// Pesos chilenos: 109990 pasa a $109.990.
 export const formatoCLP = valor =>
   '$' + Math.round(Number(valor) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
+// Quita tildes y mayúsculas para comparar textos.
 export const normalizar = texto => String(texto ?? '')
   .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
@@ -14,6 +16,7 @@ export function formatearRun(texto) {
   return `${cuerpo}-${digito}`;
 }
 
+// Comprueba el dígito verificador del RUN (módulo 11).
 export function runValido(run) {
   const partes = String(run).match(/^(\d{1,8})-([0-9K])$/);
   if (!partes) return false;
@@ -30,6 +33,7 @@ export function runValido(run) {
 
 export const correoValido = valor => /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(valor);
 
+// Agrega las barras de DD/MM/AAAA mientras la persona teclea.
 export function formatearFecha(texto) {
   const n = texto.replace(/\D/g, '').slice(0, 8);
   return [n.slice(0, 2), n.slice(2, 4), n.slice(4)].filter(Boolean).join('/');
@@ -52,6 +56,7 @@ export function edad(iso, hoy = new Date()) {
   return hoy.getFullYear() - anio - (cumplio ? 0 : 1);
 }
 
+// Convierte AAAA-MM-DD a DD/MM/AAAA.
 export function fechaVisible(iso) {
   const partes = String(iso ?? '').match(/^(\d{4})-(\d{2})-(\d{2})/);
   return partes ? `${partes[3]}/${partes[2]}/${partes[1]}` : '';

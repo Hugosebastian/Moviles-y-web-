@@ -1,7 +1,7 @@
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { COLORES } from '../tema';
-import Encabezado from './Encabezado';
+import { COLORES } from '../../tema';
+import Encabezado from '../molecules/Encabezado';
 
 // Pantalla con el encabezado naranja y el recuadro de borde naranja del diseño.
 export default function Marco({ children }) {

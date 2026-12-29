@@ -1,4 +1,5 @@
-import Catalogo from '../../componentes/Catalogo';
+// Pantalla /inicio: catálogo filtrado por el buscador y la categoría del encabezado.
+import Catalogo from '../../components/templates/Catalogo';
 import { useTienda } from '../../datos/tienda';
 import { normalizar } from '../../utiles';
 

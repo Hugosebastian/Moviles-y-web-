@@ -1,11 +1,14 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+// Tarjeta del catálogo: imagen, título, precio, favorito y botón Detalle.
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text } from 'react-native-paper';
 import { router } from 'expo-router';
-import { useTienda } from '../datos/tienda';
-import { COLORES, FUENTES } from '../tema';
-import { formatoCLP } from '../utiles';
-import { BotonIcono, ImagenProducto } from './basicos';
+import { useTienda } from '../../datos/tienda';
+import { COLORES, FUENTES } from '../../tema';
+import { formatoCLP } from '../../utiles';
+import BotonIcono from '../atoms/BotonIcono';
+import ImagenProducto from '../atoms/ImagenProducto';
 
-export default function Tarjeta({ item }) {
+export default function TarjetaProducto({ item }) {
   const { favoritos, alternarFavorito } = useTienda();
   const favorito = favoritos.includes(item.id);
   return (

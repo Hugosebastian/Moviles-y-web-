@@ -1,7 +1,8 @@
-import { StyleSheet, Text } from 'react-native';
+import { StyleSheet } from 'react-native';
+import { Text } from 'react-native-paper';
 import { router, useLocalSearchParams } from 'expo-router';
-import Marco from '../../componentes/Marco';
-import { Boton } from '../../componentes/basicos';
+import Marco from '../../components/templates/Marco';
+import AppButton from '../../components/atoms/Button';
 import { FUENTES } from '../../tema';
 
 // Secciones del diseño que aún no se construyen.
@@ -11,7 +12,7 @@ export default function Pendiente() {
     <Marco>
       <Text style={estilos.titulo} accessibilityRole="header">{titulo ?? 'Sección'}</Text>
       <Text style={estilos.texto}>Esta sección está en construcción.</Text>
-      <Boton titulo="Volver al inicio" onPress={() => router.navigate('/inicio')} style={{ alignSelf: 'center' }} />
+      <AppButton label="Volver al inicio" onPress={() => router.navigate('/inicio')} style={{ alignSelf: 'center' }} />
     </Marco>
   );
 }

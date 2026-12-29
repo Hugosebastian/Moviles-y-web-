@@ -11,6 +11,8 @@
       "supportsTablet": false
     },
     "android": {
+      "package": "cl.ulagos.compraventa",
+      "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#ff6600",
         "foregroundImage": "./assets/android-icon-foreground.png"
@@ -30,7 +32,15 @@
           "imageWidth": 200
         }
       ],
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ]
     ]
   }
 }

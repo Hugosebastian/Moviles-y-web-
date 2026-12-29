@@ -1,4 +1,5 @@
-import Catalogo from '../../componentes/Catalogo';
+// Pantalla /favoritos: productos marcados con el corazón.
+import Catalogo from '../../components/templates/Catalogo';
 import { useTienda } from '../../datos/tienda';
 
 export default function Favoritos() {

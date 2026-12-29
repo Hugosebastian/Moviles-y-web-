@@ -1,6 +1,6 @@
 import { Image, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { COLORES } from '../tema';
+import { COLORES } from '../../tema';
 
 // Fondo común de iniciar sesión y registro: logo sobre naranja y formulario debajo.
 export default function Acceso({ children }) {
@@ -12,7 +12,7 @@ export default function Acceso({ children }) {
         contentContainerStyle={{ paddingBottom: margen.bottom + 24 }}
       >
         <View style={[estilos.cabecera, { paddingTop: margen.top + 24 }]}>
-          <Image source={require('../../assets/logo.png')} style={estilos.logo} accessibilityLabel="CompraVenta" />
+          <Image source={require('../../../assets/logo.png')} style={estilos.logo} accessibilityLabel="CompraVenta" />
         </View>
         <View style={estilos.formulario}>{children}</View>
       </ScrollView>

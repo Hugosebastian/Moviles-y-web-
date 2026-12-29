@@ -1,8 +1,12 @@
+// Pantalla /registro: valida los datos y crea la cuenta con POST /api/usuarios.
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text } from 'react-native-paper';
 import { router } from 'expo-router';
-import Acceso from '../componentes/Acceso';
-import { Aviso, Boton, Campo } from '../componentes/basicos';
+import Acceso from '../components/templates/Acceso';
+import Aviso from '../components/atoms/Aviso';
+import AppButton from '../components/atoms/Button';
+import Campo from '../components/atoms/Campo';
 import { api, MODO_EJEMPLO } from '../datos/api';
 import { FUENTES } from '../tema';
 import { correoValido, edad, fechaISO, formatearFecha, formatearRun, runValido } from '../utiles';
@@ -77,7 +81,7 @@ export default function Registro() {
       <Campo etiqueta="Confirmar contraseña" placeholder="Repite tu contraseña" secreto autoCapitalize="none" autoComplete="new-password" {...campo('repetir')} />
       <Text style={estilos.texto}>Tu cuenta se crea con perfil de Cliente.</Text>
       <Aviso texto={fallo} />
-      <Boton titulo="Registrar datos" onPress={registrar} cargando={enviando} style={{ alignSelf: 'center', minWidth: 216 }} />
+      <AppButton label="Registrar datos" onPress={registrar} loading={enviando} style={{ alignSelf: 'center', minWidth: 216 }} />
       <Pressable onPress={() => router.dismissTo('/')} accessibilityRole="link" hitSlop={10} style={{ alignSelf: 'center' }}>
         <Text style={estilos.texto}>Ya tengo cuenta</Text>
       </Pressable>

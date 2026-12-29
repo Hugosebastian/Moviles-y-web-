@@ -1,3 +1,5 @@
+import { configureFonts, MD3LightTheme } from 'react-native-paper';
+
 // Colores y tipografías tomados del diseño de Figma (página "Celulares").
 export const COLORES = {
   naranja: '#ff6600',
@@ -18,4 +20,18 @@ export const FUENTES = {
   seminegrita: 'Inter_600SemiBold',
   negra: 'Inter_900Black',
   negraCursiva: 'Inter_900Black_Italic',
+};
+
+export const TEMA_PAPER = {
+  ...MD3LightTheme,
+  fonts: configureFonts({ config: { fontFamily: FUENTES.normal } }),
+  colors: {
+    ...MD3LightTheme.colors,
+    primary: COLORES.naranja,
+    onPrimary: COLORES.negro,
+    background: COLORES.blanco,
+    surface: COLORES.blanco,
+    onSurface: COLORES.negro,
+    error: COLORES.rojo,
+  },
 };

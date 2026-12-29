@@ -1,7 +1,12 @@
+// Pantalla /perfil: consulta y edita los datos con GET y PUT /api/perfil.
 import { useCallback, useEffect, useState } from 'react';
-import { StyleSheet, Text } from 'react-native';
-import Marco from '../../componentes/Marco';
-import { Aviso, Boton, Campo, Icono } from '../../componentes/basicos';
+import { StyleSheet } from 'react-native';
+import { Text } from 'react-native-paper';
+import Marco from '../../components/templates/Marco';
+import Aviso from '../../components/atoms/Aviso';
+import AppButton from '../../components/atoms/Button';
+import Campo from '../../components/atoms/Campo';
+import Icono from '../../components/atoms/Icono';
 import { api, MODO_EJEMPLO } from '../../datos/api';
 import { USUARIO_EJEMPLO } from '../../datos/ejemplos';
 import { useSesion } from '../../datos/sesion';
@@ -71,15 +76,15 @@ export default function Perfil() {
           <Campo etiqueta="RUN" value={perfil.run} editable={false} />
           <Campo etiqueta="Fecha de nacimiento" value={fechaVisible(perfil.fechaNacimiento)} editable={false} />
           <Aviso {...aviso} />
-          <Boton titulo="Guardar cambios" onPress={guardar} cargando={guardando} disabled={sinCambios} style={estilos.boton} />
+          <AppButton label="Guardar cambios" onPress={guardar} loading={guardando} disabled={sinCambios} style={estilos.boton} />
         </>
       ) : aviso ? (
         <>
           <Aviso {...aviso} />
-          <Boton titulo="Reintentar" onPress={cargar} style={estilos.boton} />
+          <AppButton label="Reintentar" onPress={cargar} style={estilos.boton} />
         </>
       ) : <Text style={estilos.nombre}>Cargando...</Text>}
-      <Boton titulo="Cerrar sesión" onPress={salir} color={COLORES.blanco} style={[estilos.boton, { borderWidth: 2 }]} />
+      <AppButton label="Cerrar sesión" onPress={salir} color={COLORES.blanco} style={[estilos.boton, { borderWidth: 2 }]} />
     </Marco>
   );
 }

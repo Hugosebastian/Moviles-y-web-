@@ -1,7 +1,11 @@
-import { StyleSheet, Text, View } from 'react-native';
+// Pantalla /producto/:id: detalle. No permite agregar más unidades que el stock.
+import { StyleSheet, View } from 'react-native';
+import { Text } from 'react-native-paper';
 import { router, useLocalSearchParams } from 'expo-router';
-import Marco from '../../../componentes/Marco';
-import { Boton, BotonIcono, ImagenProducto } from '../../../componentes/basicos';
+import Marco from '../../../components/templates/Marco';
+import AppButton from '../../../components/atoms/Button';
+import BotonIcono from '../../../components/atoms/BotonIcono';
+import ImagenProducto from '../../../components/atoms/ImagenProducto';
 import { esServicio, maximo, useTienda } from '../../../datos/tienda';
 import { COLORES, FUENTES } from '../../../tema';
 import { formatoCLP } from '../../../utiles';
@@ -45,11 +49,11 @@ export default function Detalle() {
       </View>
       <View style={{ flex: 1, minHeight: 16 }} />
       {enCarrito > 0 && <Text style={[estilos.texto, { textAlign: 'center' }]}>En tu carrito: {enCarrito}</Text>}
-      <Boton
-        titulo={agotado ? 'Sin stock' : alLimite ? 'Ya está en tu carrito' : 'Agregar al carrito'} disabled={alLimite}
+      <AppButton
+        label={agotado ? 'Sin stock' : alLimite ? 'Ya está en tu carrito' : 'Agregar al carrito'} disabled={alLimite}
         onPress={() => cambiarCantidad(item, enCarrito + 1)} style={estilos.boton}
       />
-      {enCarrito > 0 && <Boton titulo="Ver carrito" color={COLORES.blanco} style={estilos.boton} onPress={() => router.navigate('/carrito')} />}
+      {enCarrito > 0 && <AppButton label="Ver carrito" color={COLORES.blanco} style={estilos.boton} onPress={() => router.navigate('/carrito')} />}
     </Marco>
   );
 }

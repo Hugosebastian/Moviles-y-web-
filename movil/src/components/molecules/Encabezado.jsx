@@ -1,11 +1,13 @@
+// Encabezado naranja del diseño: accesos, buscador y menú de categorías.
 import { useState } from 'react';
-import { Image, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Image, Modal, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { Text } from 'react-native-paper';
 import { router, usePathname } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { MODO_EJEMPLO } from '../datos/api';
-import { useTienda } from '../datos/tienda';
-import { COLORES, FUENTES } from '../tema';
-import { BotonIcono } from './basicos';
+import { MODO_EJEMPLO } from '../../datos/api';
+import { useTienda } from '../../datos/tienda';
+import { COLORES, FUENTES } from '../../tema';
+import BotonIcono from '../atoms/BotonIcono';
 
 function Enlace({ texto, onPress }) {
   return (
@@ -34,7 +36,7 @@ export default function Encabezado() {
           onPress={() => { setBusqueda(''); setCategoria(null); irInicio(); }}
           accessibilityRole="button" accessibilityLabel="Ir al inicio"
         >
-          <Image source={require('../../assets/logo.png')} style={estilos.logo} />
+          <Image source={require('../../../assets/logo.png')} style={estilos.logo} />
         </Pressable>
         <View style={{ flex: 1, gap: 10 }}>
           <View style={estilos.acciones}>

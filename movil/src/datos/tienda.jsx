@@ -1,3 +1,4 @@
+// Catálogo, carrito, favoritos y filtros compartidos por las pantallas.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { api, MODO_EJEMPLO } from './api';
 import { CATEGORIAS_EJEMPLO, PUBLICACIONES_EJEMPLO } from './ejemplos';

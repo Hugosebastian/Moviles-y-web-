@@ -1,3 +1,4 @@
+// Rutas con sesión iniciada. Comparten catálogo, carrito y favoritos.
 import { Stack } from 'expo-router';
 import { ProveedorTienda } from '../../datos/tienda';
 

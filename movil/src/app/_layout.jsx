@@ -1,14 +1,17 @@
+// Raíz de la app: tema, sesión y rutas. Las pantallas de la tienda exigen sesión iniciada.
 import { useEffect } from 'react';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
+import { PaperProvider } from 'react-native-paper';
 import { Inter_400Regular } from '@expo-google-fonts/inter/400Regular';
 import { Inter_500Medium } from '@expo-google-fonts/inter/500Medium';
 import { Inter_600SemiBold } from '@expo-google-fonts/inter/600SemiBold';
 import { Inter_900Black } from '@expo-google-fonts/inter/900Black';
 import { Inter_900Black_Italic } from '@expo-google-fonts/inter/900Black_Italic';
 import { ProveedorSesion, useSesion } from '../datos/sesion';
+import { TEMA_PAPER } from '../tema';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -39,9 +42,11 @@ function Rutas() {
 
 export default function Raiz() {
   return (
-    <ProveedorSesion>
-      <StatusBar style="dark" />
-      <Rutas />
-    </ProveedorSesion>
+    <PaperProvider theme={TEMA_PAPER}>
+      <ProveedorSesion>
+        <StatusBar style="dark" />
+        <Rutas />
+      </ProveedorSesion>
+    </PaperProvider>
   );
 }
