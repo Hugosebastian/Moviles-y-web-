@@ -1,0 +1,58 @@
+// Mismas reglas que frontend/src/EmpresaUtils.js y frontend/src/validaciones.js.
+export const formatoCLP = valor =>
+  '$' + Math.round(Number(valor) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+export const normalizar = texto => String(texto ?? '')
+  .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+// Escribe el RUN como 12345678-9 mientras la persona teclea.
+export function formatearRun(texto) {
+  const limpio = texto.toUpperCase().replace(/[^0-9K]/g, '');
+  const cuerpo = limpio.slice(0, -1).replace(/K/g, '').slice(0, 8);
+  const digito = limpio.slice(-1);
+  if (!cuerpo) return digito === 'K' ? '' : digito;
+  return `${cuerpo}-${digito}`;
+}
+
+export function runValido(run) {
+  const partes = String(run).match(/^(\d{1,8})-([0-9K])$/);
+  if (!partes) return false;
+  let suma = 0;
+  let multiplicador = 2;
+  for (const cifra of [...partes[1]].reverse()) {
+    suma += Number(cifra) * multiplicador;
+    multiplicador = multiplicador === 7 ? 2 : multiplicador + 1;
+  }
+  const resto = 11 - (suma % 11);
+  const esperado = resto === 11 ? '0' : resto === 10 ? 'K' : String(resto);
+  return partes[2] === esperado;
+}
+
+export const correoValido = valor => /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(valor);
+
+export function formatearFecha(texto) {
+  const n = texto.replace(/\D/g, '').slice(0, 8);
+  return [n.slice(0, 2), n.slice(2, 4), n.slice(4)].filter(Boolean).join('/');
+}
+
+// Convierte DD/MM/AAAA a AAAA-MM-DD, o devuelve null si la fecha no existe.
+export function fechaISO(texto) {
+  const partes = texto.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (!partes) return null;
+  const [, dia, mes, anio] = partes;
+  const fecha = new Date(Date.UTC(Number(anio), Number(mes) - 1, Number(dia)));
+  if (fecha.getUTCMonth() !== Number(mes) - 1 || fecha.getUTCDate() !== Number(dia)) return null;
+  return `${anio}-${mes}-${dia}`;
+}
+
+// Edad cumplida a partir de AAAA-MM-DD.
+export function edad(iso, hoy = new Date()) {
+  const [anio, mes, dia] = iso.split('-').map(Number);
+  const cumplio = hoy.getMonth() + 1 > mes || (hoy.getMonth() + 1 === mes && hoy.getDate() >= dia);
+  return hoy.getFullYear() - anio - (cumplio ? 0 : 1);
+}
+
+export function fechaVisible(iso) {
+  const partes = String(iso ?? '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return partes ? `${partes[3]}/${partes[2]}/${partes[1]}` : '';
+}

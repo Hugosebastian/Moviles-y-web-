@@ -1,0 +1,64 @@
+import { StyleSheet, Text, View } from 'react-native';
+import { router, useLocalSearchParams } from 'expo-router';
+import Marco from '../../../componentes/Marco';
+import { Boton, BotonIcono, ImagenProducto } from '../../../componentes/basicos';
+import { esServicio, maximo, useTienda } from '../../../datos/tienda';
+import { COLORES, FUENTES } from '../../../tema';
+import { formatoCLP } from '../../../utiles';
+
+export default function Detalle() {
+  const { id } = useLocalSearchParams();
+  const { publicaciones, cargando, favoritos, alternarFavorito, carrito, cambiarCantidad } = useTienda();
+  const item = publicaciones.find(p => String(p.id) === id);
+
+  if (!item) {
+    return <Marco><Text style={estilos.texto}>{cargando ? 'Cargando...' : 'Esta publicación ya no está disponible.'}</Text></Marco>;
+  }
+
+  const favorito = favoritos.includes(item.id);
+  const enCarrito = carrito.find(x => x.id === item.id)?.cantidad ?? 0;
+  const agotado = maximo(item) === 0;
+  const alLimite = enCarrito >= maximo(item);
+
+  return (
+    <Marco>
+      <View style={{ flexDirection: 'row', gap: 14 }}>
+        <ImagenProducto item={item} tamano={124} />
+        <View style={{ flex: 1, gap: 8 }}>
+          <View style={{ flexDirection: 'row', gap: 8 }}>
+            <Text style={estilos.titulo} accessibilityRole="header">{item.titulo}</Text>
+            <BotonIcono
+              nombre={favorito ? 'corazonLleno' : 'corazon'} color={favorito ? COLORES.rojo : COLORES.negro}
+              etiqueta={favorito ? 'Quitar de favoritos' : 'Agregar a favoritos'} onPress={() => alternarFavorito(item.id)}
+            />
+          </View>
+          <Text style={estilos.precio}>{formatoCLP(item.precioNum)}</Text>
+          {item.empresaNombre ? <Text style={estilos.texto}>{item.empresaNombre}</Text> : null}
+          <Text style={estilos.texto}>
+            {esServicio(item) ? 'Servicio' : agotado ? 'Sin stock' : `Stock disponible: ${item.stock}`}
+          </Text>
+        </View>
+      </View>
+      <Text style={estilos.seccion}>Descripción</Text>
+      <View style={estilos.caja}>
+        <Text style={estilos.texto}>{item.descripcion || 'El vendedor no agregó una descripción.'}</Text>
+      </View>
+      <View style={{ flex: 1, minHeight: 16 }} />
+      {enCarrito > 0 && <Text style={[estilos.texto, { textAlign: 'center' }]}>En tu carrito: {enCarrito}</Text>}
+      <Boton
+        titulo={agotado ? 'Sin stock' : alLimite ? 'Ya está en tu carrito' : 'Agregar al carrito'} disabled={alLimite}
+        onPress={() => cambiarCantidad(item, enCarrito + 1)} style={estilos.boton}
+      />
+      {enCarrito > 0 && <Boton titulo="Ver carrito" color={COLORES.blanco} style={estilos.boton} onPress={() => router.navigate('/carrito')} />}
+    </Marco>
+  );
+}
+
+const estilos = StyleSheet.create({
+  titulo: { flex: 1, fontFamily: FUENTES.negra, fontSize: 16 },
+  precio: { fontFamily: FUENTES.normal, fontSize: 20 },
+  seccion: { fontFamily: FUENTES.negra, fontSize: 15, marginTop: 4 },
+  texto: { fontFamily: FUENTES.normal, fontSize: 14, lineHeight: 20 },
+  caja: { borderWidth: 2, borderColor: COLORES.naranja, borderRadius: 10, padding: 12 },
+  boton: { alignSelf: 'center', minWidth: 190, borderWidth: 2, borderRadius: 10 },
+});
